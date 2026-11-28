@@ -1,0 +1,5 @@
+# Preserve the byte hashes of the archived inputs and generators on every platform.
+*.json -text
+generator/*.py -text
+generator/race-three-high/*.py -text
+generation.txt -text

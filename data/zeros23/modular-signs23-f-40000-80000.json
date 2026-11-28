@@ -1,0 +1,13 @@
+{
+  "status": "certified",
+  "D": -23,
+  "family": "f",
+  "range": [
+    40000,
+    80000
+  ],
+  "boxes": 136400,
+  "minimum_endpoint_absolute_lower": "[5.0001457935805613013e-81 +/- 2.33e-102]",
+  "source_sha256": "cc96ef80d543c04e1ead57433436943b120458ad4377ec5949fa57f2561f0a67",
+  "grid_sha256": "d904d1d0ecda559ddb500723e8dbaf6999c1e496d703268fccf8afbf34be9c19"
+}

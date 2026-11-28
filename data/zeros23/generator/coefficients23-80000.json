@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "discriminant": -23,
+  "height": 80000,
+  "form_last_series_index": 112357,
+  "form_checked": 112358,
+  "character_last_square_index": 1077673,
+  "character_checked": 1039,
+  "form_i32_le_sha256": "35cad9e054f3397f6a1a7d33c8269961dd4d2fb4f0d369e6a0d2366f07dbb6a3",
+  "character_i32_le_sha256": "1dbda2609bf6c8213fe17bb51012e94c54e3298bc44a281f4ed033bc8c1e5a48",
+  "upstream_sha256": "04b06bf25c1faa557c2a507d79226bca9d5ab25ed6bd27ade2b58d0c5d834d9a"
+}

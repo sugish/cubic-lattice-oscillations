@@ -1,0 +1,60 @@
+# Oscillations of factorial lattices in two cubic fields
+
+[日本語](README.ja.md) · [Proof in English](main-theorem.en.md) · [Reproduce the calculations](REPRODUCE.md)
+
+How far can the index of an explicitly constructed integer lattice move away from its main term? For the cubic fields of discriminants **−23 and −31**, the centered logarithmic index exceeds a constant times $\sqrt n\log\log\log n$ in **both directions**, infinitely often. The two assertions hold separately in each field. The proof is unconditional.
+
+## The factorial lattice
+
+Let $\alpha$ be a root of $x^3-x-1$ for $q=23$, or of $x^3+x+1$ for $q=31$. In the ring of integers $R=\mathbb Z[\alpha]$, put $M_n=n!/q^{v_q(n!)}$ and $J_n=\prod_{j=0}^{n-1}(\alpha-j)$. The lattice is the ideal $M_nR+J_nR$. Its index can be computed by integer minors, without tabulating roots modulo primes. Write $D_n=\log[R:M_nR+J_nR]-\log M_n$.
+
+For **every** $0<b<1$, each of the following inequalities holds for infinitely many positive integers $n$:
+
+$$
+D_n-c_qn>b\sqrt n\,\log\log\log n,\qquad
+D_n-c_qn<-b\sqrt n\,\log\log\log n.
+$$
+
+| Discriminant | Centering coefficient $c_q$ (rounded) |
+|---|---:|
+| −23 | −1.91042113365394271 |
+| −31 | −1.78302610561450235 |
+
+Two interval computations enclose each coefficient. The proof of oscillation uses a mixed first moment of $\zeta(\rho)$ over zeros of the standard two-dimensional Artin $L$-function. It covers both possibilities for zeros to the right of the critical line. The coefficient 1 is a lower bound for the normalized positive and negative amplitudes. Its optimality is open. [Proof in English](main-theorem.en.md) · [Full derivation and constants (Japanese)](factorial-oscillation-rate.md) · [Mixed first moment](factorial-zero-moment.md)
+
+## What changes when the theta coefficients are damped?
+
+Replacing the factorial modulus with a least common multiple gives a second lattice. Its logarithmic index relative to the modulus is $P(x)$. Let $a(d)$ be the coefficients of the same Artin $L$-function with the ramified Euler factor removed, denoted by $L^*$. Consider
+
+$$
+S_h(x)=\sum_{d\le x}a(d)d^{-h}P(x/d).
+$$
+
+| Weight | Behavior of $S_h(n)/\sqrt n$ | Hypotheses |
+|---|---|---|
+| $h=0$ | Converges to $-L^*(1/2)$, which is negative in both fields | Unconditional |
+| Any fixed $h>0$ | Has limsup $+\infty$ and liminf $-\infty$, with the same triple-logarithmic lower bound | Unconditional |
+
+Assuming GRH for the individual Artin $L$-function, the set where $S_h(n)>0$ has positive lower logarithmic density for each fixed $h>0$. Yet as $h$ tends to zero its upper logarithmic density is $O_{A,q}(h^A)$ for every fixed $A>0$. No linear independence of zero ordinates is assumed. The unweighted bound $P(n)=O_{\varepsilon,q}(n^{1/2+\varepsilon})$ for every $\varepsilon>0$ remains equivalent to that individual GRH. [Weight theorem in English](weights.en.md) · [Proof of the frequency bounds](weight-shift-distribution.md) · [Unweighted equivalence](index-inversion.md)
+
+## Verify the release
+
+From the repository root, with Python 3 and its standard library:
+
+~~~sh
+python -B verify.py
+~~~
+
+The quick replay compares exact prime exponents from two constructions at 258 cutoffs, with 17 weights in each field: **8,772 comparisons**. The extended replay evaluates the centering constants, low zeros and the mixed first moment using interval arithmetic. The analytic oscillation theorems have written proofs. The Lean file proves three finite-sum and limit lemmas: taking the established excursions of $P$ as input, it rules out a uniform square-root bound as weights converge pointwise to the unit mass at 1. [Verification commands and dependencies](REPRODUCE.md) · [Lean source](WeightObstruction.lean)
+
+## Prior work and review
+
+The number-field factorial comparison builds on work of Lamoureux and Diaz–Normanyo. The mixed moment uses the discrete-moment framework of Li and a stationary-phase estimate of Gonek. The prime-counting application has earlier Chebotarev oscillation and prime-race results. The claim here concerns these explicit lattice indices, the stated bounds, and their arithmetic verification. [Lamoureux](https://digitalcommons.lib.uconn.edu/dissertations/412/) · [Diaz–Normanyo](https://arxiv.org/abs/2603.13720) · [Li](https://doi.org/10.4153/S0008414X20000577) · [Gonek](https://doi.org/10.1007/BF01403094) · [Kisilevsky–Rubinstein](https://arxiv.org/abs/1112.4945) · [Ng and the two fields](weight-literature.md)
+
+Three places where an independent check would be particularly valuable:
+
+1. The ramified-prime correction in the passage from the lattice to the primitive logarithmic derivative. [Factorial lattice proof](main-theorem.en.md)
+2. The sign of the linear term in the mixed moment and the error bound for its imaginary part. [Contour calculation](factorial-zero-moment.md)
+3. The uniform tail estimate when zero phases are approximated simultaneously, and the step from the smoothed sum back to integer indices. [Oscillation argument](factorial-oscillation-rate.md)
+
+Please include the equation or command and the release tag when reporting a discrepancy. [Open a review issue](https://github.com/sugish/cubic-lattice-oscillations/issues/new)

@@ -1,0 +1,40 @@
+name: Verify research computations
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  computations:
+    name: Finite lattice and interval checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - name: Check both lattices with the Python standard library
+        run: python -B verify.py
+      - name: Install interval arithmetic
+        run: python -m pip install python-flint==0.9.0
+      - name: Reproduce the extended interval checks
+        run: python -B verify.py --extended
+
+  lean:
+    name: Lean auxiliary lemmas
+    runs-on: ubuntu-latest
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Set up the project's Lean toolchain
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Fetch the two mathlib imports and their dependencies
+        run: lake exe cache get Mathlib.Analysis.Real.Sqrt Mathlib.Topology.Algebra.Monoid
+      - name: Check the formal lemmas
+        run: lake build

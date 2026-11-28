@@ -1,0 +1,28 @@
+{
+  "D": -23,
+  "family": "f",
+  "T": 80000,
+  "H": 52000,
+  "DFT_size": 8388608,
+  "DFT_pieces": 16,
+  "precision_bits": 300,
+  "width": 15,
+  "strip": 1280,
+  "rotation_deficit": "1/640",
+  "interpolation_order": 176,
+  "horizontal_taylor_order": 140,
+  "series_cutoff_n_max": 112357,
+  "quadrature_beta": "[0.001023542632394361740209672 +/- 2.93e-28]",
+  "horizontal_strip_margin": "[246723.6359733384968001149 +/- 1.19e-20]",
+  "sampling_step": "[0.03894873094240885934831082 +/- 2.30e-27]",
+  "critical_quadrature_error_upper": "[7.4153355175238545241361346662895968e-78 +/- 2.17e-113]",
+  "horizontal_quadrature_error_upper": "[1.3851913696416574399501300145847121e-68 +/- 4.08e-103]",
+  "signed_endpoint_error_upper": "[5.8736872645730457036800245015233379e-74 +/- 1.27e-109]",
+  "horizontal_taylor_error_upper": "[1.3851913705010202669886205818955066e-68 +/- 2.24e-103]",
+  "upstream_inputs_sha256": {
+    "generator40.py": "a5dca7e50465ed1f3f90a0c557032b4410412667f7f00f6444ba36e41f9f7914",
+    "race-three-high/height.py": "04b06bf25c1faa557c2a507d79226bca9d5ab25ed6bd27ade2b58d0c5d834d9a",
+    "certified23-chi-40000.json": "76018edc39675f9cf9a6a77e1240e492dcbd66a2b238d02bb8ebe5d86557af47",
+    "certified23-f-40000.json": "1d3a51daebf01a91f1b50e68d2edf65f9066db99a5ba1489fcbcd886d486f35b"
+  }
+}
