@@ -10,10 +10,10 @@ uv run --no-project --python 3.13.15 --with python-flint==0.9.0 python -B verify
 
 | 再計算する量 | 参照値 | スクリプト |
 |---|---|---|
-| 初めて負になる点 | $W_{584}>0$、$W_{585}<0$。$W_N+\zeta(1/2)$ の初回負値は $N=96$。 | [index_excursions.py](index_excursions.py) |
-| 高さ400の零点とフェイェール和 | 互いに交わらない602区間の符号反転と、偏角原理で数えた602個が一致。指数用の和は選んだ二つの位相で $<-1.823$、$>4.546$。 | [index_ingham.py](index_ingham.py) |
-| 一零点とリース積 | $\lvert\zeta(\rho)/\rho\rvert>0.1470986973473288006644$。15因子の有限和は下側 $<-0.26441$、上側 $>3.18512$。 | [index_zero.py](index_zero.py)・[index_riesz.py](index_riesz.py) |
-| 最小公倍数を使う格子 | $1\le N\le1024$ と $N=4096,8192$ の1,026地点で有理数が一致。 | [index_lcm.py](index_lcm.py) |
+| 初めて負になる点 | $`W_{584}>0`$、$`W_{585}<0`$。$`W_N+\zeta(1/2)`$ の初回負値は $`N=96`$。 | [index_excursions.py](index_excursions.py) |
+| 高さ400の零点とフェイェール和 | 互いに交わらない602区間の符号反転と、偏角原理で数えた602個が一致。指数用の和は選んだ二つの位相で $`<-1.823`$、$`>4.546`$。 | [index_ingham.py](index_ingham.py) |
+| 一零点とリース積 | $`\lvert\zeta(\rho)/\rho\rvert>0.1470986973473288006644`$。15因子の有限和は下側 $`<-0.26441`$、上側 $`>3.18512`$。 | [index_zero.py](index_zero.py)・[index_riesz.py](index_riesz.py) |
+| 最小公倍数を使う格子 | $`1\le N\le1024`$ と $`N=4096,8192`$ の1,026地点で有理数が一致。 | [index_lcm.py](index_lcm.py) |
 
 追加検算はそれぞれ個別に実行できます。例として、高さ400の検算はテータ級数から区間を再計算します。
 
