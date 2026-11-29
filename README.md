@@ -1,8 +1,17 @@
 # Oscillations of factorial lattices in two cubic fields
 
-[日本語](README.ja.md) · [Research contribution](#research-contribution) · [Proof in English](main-theorem.en.md) · [Reproduce the calculations](REPRODUCE.md)
+[日本語の概要](README.ja.md) · [Research contribution](#research-contribution) · [Proof in English](main-theorem.en.md) · [Reproduce the calculations](REPRODUCE.md)
 
 How far can the index of an explicitly constructed integer lattice move away from its main term? For the cubic fields of discriminants **−23 and −31**, the centered logarithmic index exceeds a constant times $\sqrt n\log\log\log n$ in **both directions**, infinitely often. The two assertions hold separately in each field. The proof is unconditional.
+
+A related lattice built from least common multiples shows how the sign of a weighted sum of its logarithmic indices changes when the theta coefficients are multiplied by $d^{-h}$.
+
+| Damping exponent | Weighted sum $S_h(n)/\sqrt n$ in either field, unconditionally |
+|---|---|
+| $h=0$ | Eventually negative. Its limit is $-L^*(1/2)<0$. |
+| Any fixed $h>0$, however small | Takes arbitrarily large positive and negative values. |
+
+Here $L^*$ is the field's standard Artin $L$-function with the ramified Euler factor removed. [The weighted sum and its proof](weights.en.md)
 
 ## The factorial lattice
 
@@ -24,16 +33,13 @@ Two interval computations enclose each coefficient. The proof of oscillation use
 
 ## What changes when the theta coefficients are damped?
 
-Replacing the factorial modulus with a least common multiple gives a second lattice. Its logarithmic index relative to the modulus is $P(x)$. Let $a(d)$ be the coefficients of the same Artin $L$-function with the ramified Euler factor removed, denoted by $L^*$. Consider
+For the least-common-multiple lattice, write $P(x)$ for its logarithmic index relative to the modulus and $a(d)$ for the coefficients of $L^*$. The weighted sum in the opening table is
 
 $$
 S_h(x)=\sum_{d\le x}a(d)d^{-h}P(x/d).
 $$
 
-| Weight | Behavior of $S_h(n)/\sqrt n$ | Hypotheses |
-|---|---|---|
-| $h=0$ | Converges to $-L^*(1/2)$, which is negative in both fields | Unconditional |
-| Any fixed $h>0$ | Has limsup $+\infty$ and liminf $-\infty$, with the same triple-logarithmic lower bound | Unconditional |
+For every fixed $h>0$, the two-sided oscillation has the same triple-logarithmic lower bound as the centered factorial index above.
 
 Assuming GRH for the individual Artin $L$-function, the set where $S_h(n)>0$ has positive lower logarithmic density for each fixed $h>0$. Yet as $h$ tends to zero its upper logarithmic density is $O_{A,q}(h^A)$ for every fixed $A>0$. No linear independence of zero ordinates is assumed. The unweighted bound $P(n)=O_{\varepsilon,q}(n^{1/2+\varepsilon})$ for every $\varepsilon>0$ remains equivalent to that individual GRH. [Weight theorem in English](weights.en.md) · [Proof of the frequency bounds](weight-shift-distribution.md) · [Unweighted equivalence](index-inversion.md)
 
