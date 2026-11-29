@@ -1,6 +1,6 @@
 # 二つの三次体で階乗格子の指数はどこまで振れるか
 
-[English](README.md) · [主定理の証明](factorial-oscillation-rate.md) · [検算手順](REPRODUCE.md)
+[English](README.md) · [研究の位置づけ](#研究の位置づけ) · [主定理の証明](factorial-oscillation-rate.md) · [検算手順](REPRODUCE.md)
 
 整数行列から計算できる格子の指数は、予想される主項からどれほど離れるでしょうか。判別式 **−23 と −31** の三次体では、指数の対数から主項を引いた値が、$`\sqrt n\log\log\log n`$ の規模で正負の両側に無限回振れます。これは各体について成り立つ無条件の結果です。
 
@@ -43,9 +43,15 @@ python -B verify.py
 
 追加の区間計算では、両体の線形係数、低い零点、判別式 −23 の高さ 2,000 までの零点での混合平均を再現できます。振動定理の本体は紙上の証明です。Lean では、素数和の振動を入力に、重みが各点で 1 の点質量に近づくとき、すべての重みに共通する平方根上界が存在しないことを含む3補題を形式化しました。[再現手順と依存関係](REPRODUCE.md)・[Lean の3補題](WeightObstruction.lean)
 
-## 先行研究と、特に確認していただきたい箇所
+## 研究の位置づけ
 
-数体の階乗の評価には Lamoureux と Diaz–Normanyo の研究が、零点上の混合平均には Li と Gonek の研究が先行しています。また、この二つの三次体の素数レースは Ng が調べており、共役類ごとの素数計数の振動には Kisilevsky–Rubinstein の先行結果があります。本稿では具体的な格子指数への移行と、そこで得られる振動・頻度の評価を記録しています。[Lamoureux](https://digitalcommons.lib.uconn.edu/dissertations/412/)・[Diaz–Normanyo](https://arxiv.org/abs/2603.13720)・[Li](https://doi.org/10.4153/S0008414X20000577)・[Gonek](https://doi.org/10.1007/BF01403094)・[Kisilevsky–Rubinstein](https://arxiv.org/abs/1112.4945)・[Ng の数表との照合](weight-literature.md)
+数体の階乗とゼータ零点の関係には先行研究があります。Lamoureux は数体の階乗の漸近式をデデキントゼータ関数の零点と結び、Diaz と Normanyo はイデアルに値を取る階乗の一群について主項を明示しました。素数の個数については、Kisilevsky と Rubinstein がチェボタレフ集合の計数誤差の絶対値に下界を与え、Ng は今回と同じ二つの三次体で素数レースの密度を仮定付きで計算しています。[Lamoureux](https://digitalcommons.lib.uconn.edu/dissertations/412/)・[Diaz–Normanyo](https://arxiv.org/abs/2603.13720)・[Kisilevsky–Rubinstein の定理1](https://arxiv.org/abs/1112.4945)・[Ng の数表、§5.4.4](https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf#page=105)
+
+本稿の格子指数は、非分岐で剰余次数が1の素イデアルの寄与をちょうど取り出します。このため、整数の小行列式から計算できる指数の誤差を、その体の Artin $`L`$ 関数の零点における $`\zeta`$ の値からも調べられます。Li の離散モーメントの手法と Gonek の停留位相評価を用い、上記の正負両方向の振動下界を、各体で無条件に、正規化した係数が少なくとも1となる形で導きました。[指数の等式と振動の証明](main-theorem.en.md)・[Li](https://doi.org/10.4153/S0008414X20000577)・[Gonek](https://people.math.rochester.edu/faculty/gonek/papers/5-MVZDrvs.pdf)
+
+最小公倍数を使う格子では、同じ体と素数のデータのまま、重みが符号に与える影響を調べられます。重みの指数がゼロなら厳密な打ち消しが起こり、和は十分先で常に負になります。どれほど小さくても正の指数に固定すれば、平方根で割った和が正負の両側にいくらでも大きく振れます。[重み付きの和の証明](weights.en.md)・[Ng の素数レースとの比較](weight-literature.md)
+
+## 特に確認していただきたい箇所
 
 1. 格子指数から原始 $`L`$ 関数の対数微分に移る際の分岐素数の補正。[格子からの導出](factorial-oscillation-rate.md)
 2. 混合平均の一次項の符号、および虚部の誤差が十分小さくなる箇所。[輪郭積分の計算](factorial-zero-moment.md)

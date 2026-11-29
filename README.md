@@ -1,6 +1,6 @@
 # Oscillations of factorial lattices in two cubic fields
 
-[日本語](README.ja.md) · [Proof in English](main-theorem.en.md) · [Reproduce the calculations](REPRODUCE.md)
+[日本語](README.ja.md) · [Research contribution](#research-contribution) · [Proof in English](main-theorem.en.md) · [Reproduce the calculations](REPRODUCE.md)
 
 How far can the index of an explicitly constructed integer lattice move away from its main term? For the cubic fields of discriminants **−23 and −31**, the centered logarithmic index exceeds a constant times $\sqrt n\log\log\log n$ in **both directions**, infinitely often. The two assertions hold separately in each field. The proof is unconditional.
 
@@ -47,9 +47,15 @@ python -B verify.py
 
 The quick replay compares exact prime exponents from two constructions at 258 cutoffs, with 17 weights in each field: **8,772 comparisons**. The extended replay evaluates the centering constants, low zeros and the mixed first moment using interval arithmetic. The analytic oscillation theorems have written proofs. The Lean file proves three finite-sum and limit lemmas: taking the established excursions of $P$ as input, it rules out a uniform square-root bound as weights converge pointwise to the unit mass at 1. [Verification commands and dependencies](REPRODUCE.md) · [Lean source](WeightObstruction.lean)
 
-## Prior work and review
+## Research contribution
 
-The number-field factorial comparison builds on work of Lamoureux and Diaz–Normanyo. The mixed moment uses the discrete-moment framework of Li and a stationary-phase estimate of Gonek. The prime-counting application has earlier Chebotarev oscillation and prime-race results. The claim here concerns these explicit lattice indices, the stated bounds, and their arithmetic verification. [Lamoureux](https://digitalcommons.lib.uconn.edu/dissertations/412/) · [Diaz–Normanyo](https://arxiv.org/abs/2603.13720) · [Li](https://doi.org/10.4153/S0008414X20000577) · [Gonek](https://doi.org/10.1007/BF01403094) · [Kisilevsky–Rubinstein](https://arxiv.org/abs/1112.4945) · [Ng and the two fields](weight-literature.md)
+Lamoureux connected the asymptotics of number-field factorials to zeros of the Dedekind zeta function. Diaz and Normanyo obtained explicit main terms for a class of ideal-valued factorials. On the prime-counting side, Kisilevsky and Rubinstein bounded the magnitude of discrepancies for Chebotarev sets, and Ng computed conditional prime-race densities for these very two cubic fields. [Lamoureux](https://digitalcommons.lib.uconn.edu/dissertations/412/) · [Diaz–Normanyo](https://arxiv.org/abs/2603.13720) · [Kisilevsky–Rubinstein, Theorem 1](https://arxiv.org/abs/1112.4945) · [Ng, §5.4.4](https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf#page=105)
+
+Here the lattice index isolates the contribution of unramified prime ideals of residue degree one. This identifies an error term that can be computed from integer minors and studied through the values of $\zeta$ at zeros of the field's Artin $L$-function. Adapting the discrete-moment method of Li and a stationary-phase estimate of Gonek gives the two-sided bound above with normalized coefficient at least one, unconditionally in each field. [Index identity and oscillation proof](main-theorem.en.md) · [Li](https://doi.org/10.4153/S0008414X20000577) · [Gonek](https://people.math.rochester.edu/faculty/gonek/papers/5-MVZDrvs.pdf)
+
+The related least-common-multiple lattice shows how a weight affects signs while the field and its prime data stay fixed. At zero damping, an exact cancellation leaves an eventually negative sum. Every fixed positive damping exponent gives arbitrarily large excursions of both signs after division by $\sqrt n$. [Proof for the weighted sums](weights.en.md) · [Comparison with Ng's statistic](weight-literature.md)
+
+## Questions for independent review
 
 Three places where an independent check would be particularly valuable:
 
