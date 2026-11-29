@@ -4,6 +4,8 @@
 
 How far can the index of an explicitly constructed integer lattice move away from its main term? For the cubic fields of discriminants **−23 and −31**, the centered logarithmic index exceeds a constant times $\sqrt n\log\log\log n$ in **both directions**, infinitely often. The two assertions hold separately in each field. The proof is unconditional.
 
+**Why is the oscillation theorem unconditional?** If a zero of the Artin $L$-function to the right of the critical line gives an uncancelled pole in the Mellin transform of the error term, that pole forces large excursions of both signs. If all such poles are cancelled, a mixed first moment of the Riemann zeta function over the Artin zeros on the critical line yields the two-sided oscillation. [Proof of the factorial lattice theorem](main-theorem.en.md)
+
 A related lattice built from least common multiples shows how the sign of a weighted sum of its logarithmic indices changes when the theta coefficients are multiplied by $d^{-h}$.
 
 | Damping exponent | Weighted sum $S_h(n)/\sqrt n$ in either field, unconditionally |
@@ -62,6 +64,8 @@ Lamoureux connected the asymptotics of number-field factorials to zeros of the D
 Here the lattice index isolates the contribution of unramified prime ideals of residue degree one. This identifies an error term that can be computed from integer minors and studied through the values of $\zeta$ at zeros of the field's Artin $L$-function. Adapting the discrete-moment method of Li and a stationary-phase estimate of Gonek gives the two-sided bound above with normalized coefficient at least one, unconditionally in each field. [Index identity and oscillation proof](main-theorem.en.md) · [Li](https://doi.org/10.4153/S0008414X20000577) · [Gonek](https://people.math.rochester.edu/faculty/gonek/papers/5-MVZDrvs.pdf)
 
 The related least-common-multiple lattice shows how a weight affects signs while the field and its prime data stay fixed. At zero damping, an exact cancellation leaves an eventually negative sum. Every fixed positive damping exponent gives arbitrarily large excursions of both signs after division by $\sqrt n$. [Proof for the weighted sums](weights.en.md) · [Comparison with Ng's statistic](weight-literature.md)
+
+A separate exploration compares tools from `grh-lean` for iterated theta lifts with the discriminant −23 example. [Which hypotheses apply (in Japanese)](upstream.md)
 
 ## Questions for independent review
 
