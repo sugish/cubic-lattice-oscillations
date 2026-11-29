@@ -93,3 +93,24 @@ $$
 These integers tend to infinity. Replacing $x$ by $\lfloor x\rfloor$ changes $b(x)$ by $O_q(1)$, and the earlier lattice correction is $O_q(\sqrt n)$. Both disappear upon division by $\sqrt n\log_3 n$. The resulting one-sided constants have absolute value at least $1/(1+\eta)$. Taking $\eta\downarrow0$ proves the theorem.
 
 The oscillation argument above is a paper proof. The accompanying Lean module formalizes a separate corollary used for removing weights. Given square-root excursions of an input sequence, it proves that pointwise convergence of the weights to the point mass at one precludes an eventually uniform square-root bound for the weighted sums. [Lean statements and proofs](WeightObstruction.lean)
+
+## Ordered excursions for the factorial lattice
+
+**Corollary of the preceding proof.** Fix the field of discriminant $-23$ and assume GRH for its standard Artin $L$-function $L=\zeta_K/\zeta$. Write $E(n)=D_n-c_{23}n$. For each fixed $0<b<1$, there is a sequence of pairs of integers $n_+<n_-$ with $n_+\to\infty$ and $n_-/n_+\to1$ such that **in every pair**
+
+$$
+E(n_+)>b\sqrt{n_+}\log_3 n_+,\qquad
+E(n_-)<-b\sqrt{n_-}\log_3 n_-.
+$$
+
+The [weighted-sum spacing result](weight-shift-rate.md#位相の再現時刻と整数への移行) concerns the least-common-multiple lattice. For this factorial index, the existing proof already gives opposite signs near a single $Y$ in the critical-line case. Individual GRH puts the field in that case.
+
+**Proof.** Fix $b$, choose $0<\eta<\min(1/2,1/b-1)$, and fix one even, nonnegative smooth kernel $k$ of mass one supported on $[-1/2,1/2]$ for both signs. With this support the integral $\int_0^\infty\widehat k(v)\sin(v)\,dv/v$ is still $\pi/2$. Indeed, Abel regularization gives the inner integral $\int_0^\infty\cos(uv)\sin(v)\,dv/v=\pi/2$ for every $|u|\le1/2$, and integration against $k(u)$ preserves it. Thus the same recurrence time $Y\ge T$ gives averages at $Y-1/T$ and $Y+1/T$ of at least $\log T-O(1)$ and at most $-\log T+O(1)$, respectively. [Integral and recurrence estimates](review-unsmoothing.md#signs-of-the-smoothed-sums)
+
+Positivity gives points $u_+$ and $u_-$ within $1/(2T)$ of the respective centers at which the same one-sided estimates hold for $A$, allowing an error of one. Hence $1/T\le u_--u_+\le3/T$. Put $x_\pm=e^{u_\pm}$ and $n_\pm=\lfloor x_\pm\rfloor$. Then $x_--x_+\ge x_+/T\to\infty$ since $x_+\ge\exp(Y-3/(2T))$, so the floors preserve strict order. Moreover,
+
+$$
+1<\frac{n_-}{n_+}\le\frac{e^{3/T}}{1-1/x_+}=1+O(1/T).
+$$
+
+For either sign $\sigma\in\{+1,-1\}$, multiply the bound for $\sigma A(u_\sigma)$ by $\sqrt{x_\sigma/n_\sigma}\ge1$. The floor changes the centered floor sum by $O_q(1)$ and the passage to $E(n_\sigma)$ costs $O_q(\sqrt{n_\sigma})$, giving $\sigma E(n_\sigma)/\sqrt{n_\sigma}\ge\log T-O(1)$. Both indices satisfy $\log_3 n_\sigma\le(1+\eta)\log T+O_\eta(\log\log T)$. Since $b(1+\eta)<1$, every sufficiently large integer $T$ gives both strict inequalities for that pair. The separate Landau argument for an uncancelled pole gives no spacing estimate. [Floor and lattice corrections](review-unsmoothing.md#returning-to-the-integer-lattice)

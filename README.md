@@ -31,6 +31,8 @@ $$
 
 Two interval computations enclose each coefficient. The proof of oscillation uses a mixed first moment of $\zeta(\rho)$ over zeros of the standard two-dimensional Artin $L$-function. It covers both possibilities for zeros to the right of the critical line. The coefficient 1 is a lower bound for the normalized positive and negative amplitudes. Its optimality is open. [Proof in English](main-theorem.en.md) · [Full derivation and constants (Japanese)](factorial-oscillation-rate.md) · [Mixed first moment](factorial-zero-moment.md)
 
+For discriminant $-23$, assume GRH for this field's Artin $L$-function and fix $0<b<1$. There are pairs $n_+<n_-$ where the centered index exceeds $b\sqrt{n_+}\log_3 n_+$ and then falls below $-b\sqrt{n_-}\log_3 n_-$, with $n_+\to\infty$ and $n_-/n_+\to1$. [Conditional corollary for the factorial index](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice)
+
 ## What changes when the theta coefficients are damped?
 
 For the least-common-multiple lattice, write $P(x)$ for its logarithmic index relative to the modulus and $a(d)$ for the coefficients of $L^*$. The weighted sum in the opening table is
