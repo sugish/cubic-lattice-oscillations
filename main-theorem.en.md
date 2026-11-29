@@ -61,7 +61,7 @@ $$
 U(t)=2\sum_{m\le X}\log(2\pi Qm)-\sum_{m\le X}B(m)+O_q(t^{3/4}).
 $$
 
-Both sums are real. The prime ideal theorem for the fixed field and the ordinary prime number theorem give $\sum_{d\le v}\lambda(d)\ll_q v e^{-c\sqrt{\log(2v)}}$ and hence $\sum_d\lambda(d)/d=G(1)$. Splitting the double sum $\sum_{dk\le X}\lambda(d)$ at $d=\sqrt X$ gives $G(1)X+o(X)$, using $|\lambda(d)|\le2\Lambda(d)$ for the floor errors. Stirling's formula for the first sum proves the stated moment estimates. In the present zero configuration all terms off the critical line vanish individually. [Detailed contour and endpoint bounds](factorial-zero-moment.md) · [Gonek's lemma following Eq. (18)](https://link.springer.com/article/10.1007/s40315-020-00316-x#Sec2) · [Li's mixed-moment method, §6](https://doi.org/10.4153/S0008414X20000577)
+Both sums are real. The prime ideal theorem for the fixed field and the ordinary prime number theorem give $\sum_{d\le v}\lambda(d)\ll_q v e^{-c\sqrt{\log(2v)}}$ and hence $\sum_d\lambda(d)/d=G(1)$. Splitting the double sum $\sum_{dk\le X}\lambda(d)$ at $d=\sqrt X$ gives $G(1)X+o(X)$, using $|\lambda(d)|\le2\Lambda(d)$ for the floor errors. Stirling's formula for the first sum proves the stated moment estimates. In the present zero configuration all terms off the critical line vanish individually. [Detailed contour and endpoint bounds](factorial-zero-moment.md) · [Gonek's lemma following Eq. (18)](https://link.springer.com/article/10.1007/s40315-020-00316-x#Sec3) · [Li's mixed-moment method, §6](https://doi.org/10.4153/S0008414X20000577)
 
 ## Recovering arbitrarily late positive and negative values
 

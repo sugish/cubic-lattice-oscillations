@@ -63,6 +63,8 @@ The related least-common-multiple lattice shows how a weight affects signs while
 
 ## Questions for independent review
 
+Two proof checks reconstruct the analytic steps from their inputs. The first derives the real main terms and the power saving in the imaginary parts of the mixed moments. The second traces the signs from a nonnegative smoothing kernel to individual integers, including the order of limits for fixed $h>0$. Both identify where they use existing analytic results. [Mixed-moment check](review-mixed-moment.md) · [Passage to integers](review-unsmoothing.md)
+
 Three places where an independent check would be particularly valuable:
 
 1. The ramified-prime correction in the passage from the lattice to the primitive logarithmic derivative. [Factorial lattice proof](main-theorem.en.md)
