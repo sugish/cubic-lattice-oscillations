@@ -1,19 +1,25 @@
 # Oscillations of factorial lattices in two cubic fields
 
-[Research contribution](#research-contribution) · [Proof in English](main-theorem.en.md) · [Questions for independent review](#questions-for-independent-review) · [Reproduce the calculations](REPRODUCE.md)
+How far does a lattice index move above and below its main term? In each of the cubic fields of discriminants **−23 and −31**, the centered logarithmic index of the factorial lattice makes positive and negative excursions of size at least $b\sqrt n\log\log\log n$ infinitely often, for every fixed $0<b<1$. The theorem is unconditional. The first negative value occurs at **$n=585$** for −23 and **$n=8{,}995$** for −31.
 
-How far can the index of an explicitly constructed integer lattice move away from its main term? For the cubic fields of discriminants **−23 and −31**, the centered logarithmic index exceeds a constant times $\sqrt n\log\log\log n$ in **both directions**, infinitely often. The two assertions hold separately in each field. The proof is unconditional.
+In a second lattice built from least common multiples, the normalized weighted sum tends to a negative constant at damping exponent $h=0$. For every fixed $h>0$, it takes arbitrarily large positive and negative values. This also holds unconditionally in both fields.
 
-**Why is the oscillation theorem unconditional?** If a zero of the Artin $L$-function to the right of the critical line gives an uncancelled pole in the Mellin transform of the error term, that pole forces large excursions of both signs. If all such poles are cancelled, a mixed first moment of the Riemann zeta function over the Artin zeros on the critical line yields the two-sided oscillation. [Proof of the factorial lattice theorem](main-theorem.en.md)
+| Result | Proof or computation | Version to cite |
+|---|---|---|
+| Factorial lattice, both signs infinitely often | [Oscillation theorem and proof](main-theorem.en.md) | [v0.1, factorial theorem](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/main-theorem.en.md) |
+| Least-common-multiple lattice, change of sign behavior under damping | [Weight theorem and proof](weights.en.md#unconditional-sign-and-oscillation) | [v0.1, weight theorem](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/weights.en.md) |
+| First negative factorial indices, 585 and 8,995 | [Finite interval check and centering inputs](REPRODUCE.md#first-negative-centered-factorial-indices) | [c83a13a, verification](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/REPRODUCE.md#first-negative-centered-factorial-indices) |
+| Nearby positive then negative excursions at −23, assuming GRH for its Artin $L$-function | [Gap bound and proof](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice) | [c83a13a, corollary](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/main-theorem.en.md#ordered-excursions-for-the-factorial-lattice) |
 
-A related lattice built from least common multiples shows how the sign of a weighted sum of its logarithmic indices changes when the theta coefficients are multiplied by $d^{-h}$.
+[Research contribution](#research-contribution) · [Reproduce the calculations](REPRODUCE.md) · [Questions for independent review](#questions-for-independent-review)
 
-| Damping exponent | Weighted sum $S_h(n)/\sqrt n$ in either field, unconditionally |
-|---|---|
-| $h=0$ | Eventually negative. Its limit is $-L^*(1/2)<0$. |
-| Any fixed $h>0$, however small | Takes arbitrarily large positive and negative values. |
+## Research contribution
 
-Here $L^*$ is the field's standard Artin $L$-function with the ramified Euler factor removed. [The weighted sum and its proof](weights.en.md)
+Lamoureux connected the asymptotics of number-field factorials to zeros of the Dedekind zeta function. Diaz and Normanyo obtained explicit main terms for a class of ideal-valued factorials. On the prime-counting side, Kisilevsky and Rubinstein bounded the magnitude of discrepancies for Chebotarev sets, and Ng computed conditional prime-race densities for these very two cubic fields. [Lamoureux](https://digitalcommons.lib.uconn.edu/dissertations/412/) · [Diaz–Normanyo](https://arxiv.org/abs/2603.13720) · [Kisilevsky–Rubinstein, Theorem 1](https://arxiv.org/abs/1112.4945) · [Ng, §5.4.4](https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf#page=105)
+
+Here the lattice index isolates the contribution of unramified prime ideals of residue degree one. This identifies an error term that can be computed from integer minors and studied through the values of $\zeta$ at zeros of the field's Artin $L$-function. Adapting the discrete-moment method of Li and a stationary-phase estimate of Gonek gives the two-sided bound above with normalized coefficient at least one, unconditionally in each field. [Index identity and oscillation proof](main-theorem.en.md) · [Li](https://doi.org/10.4153/S0008414X20000577) · [Gonek](https://people.math.rochester.edu/faculty/gonek/papers/5-MVZDrvs.pdf)
+
+The damping result follows from exact cancellation at $h=0$ and a two-sided oscillation bound for every fixed $h>0$. [Comparison with Ng's prime-counting statistic](weight-literature.md)
 
 ## The factorial lattice
 
@@ -31,23 +37,25 @@ $$
 | −23 | −1.91042113365394271 | 585 |
 | −31 | −1.78302610561450235 | 8,995 |
 
-Two interval computations enclose each coefficient. The proof of oscillation uses a mixed first moment of $\zeta(\rho)$ over zeros of the standard two-dimensional Artin $L$-function. It covers both possibilities for zeros to the right of the critical line. The coefficient 1 is a lower bound for the normalized positive and negative amplitudes. Its optimality is open. [Proof in English](main-theorem.en.md) · [Full derivation and constants (Japanese)](factorial-oscillation-rate.md) · [Mixed first moment](factorial-zero-moment.md)
+Two interval computations enclose each coefficient. If a zero of the Artin $L$-function to the right of the critical line contributes an uncancelled pole, that pole forces the two-sided oscillation. If all such poles cancel, a mixed first moment of $\zeta(\rho)$ over Artin zeros on the critical line supplies the bound. The coefficient 1 is a lower bound for the normalized positive and negative amplitudes. Its optimality is open. [Proof in English](main-theorem.en.md) · [Full derivation and constants (Japanese)](factorial-oscillation-rate.md) · [Mixed first moment](factorial-zero-moment.md)
 
 For discriminant $-23$, assume GRH for this field's Artin $L$-function. For any fixed $0<b,\theta<1$ there are pairs $n_+<n_-$ where the centered index exceeds $b\sqrt{n_+}\log_3 n_+$ and then falls below $-b\sqrt{n_-}\log_3 n_-$. As $n_+\to\infty$, their gap satisfies $n_--n_+\ll_{b,\theta} n_+/(\log\log n_+)^\theta$. [Conditional corollary for the factorial index](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice)
 
 ## What changes when the theta coefficients are damped?
 
-For the least-common-multiple lattice, write $P(x)$ for its logarithmic index relative to the modulus and $a(d)$ for the coefficients of $L^*$. The weighted sum in the opening table is
+For the least-common-multiple lattice, write $P(x)$ for its logarithmic index relative to the modulus. Let $a(d)$ be the coefficients of the standard Artin $L$-function $L^*$ with the ramified Euler factor removed. The weighted sum is
 
 $$
 S_h(x)=\sum_{d\le x}a(d)d^{-h}P(x/d).
 $$
 
-For every fixed $h>0$, the two-sided oscillation has the same triple-logarithmic lower bound as the centered factorial index above.
+At $h=0$ we have $S_0(n)/\sqrt n\to -L^*(1/2)<0$. For every fixed $h>0$, the two-sided oscillation has the same triple-logarithmic lower bound as the centered factorial index above.
 
 Assuming GRH for the individual Artin $L$-function, the set where $S_h(n)>0$ has positive lower logarithmic density for each fixed $h>0$. Yet as $h$ tends to zero its upper logarithmic density is $O_{A,q}(h^A)$ for every fixed $A>0$. No linear independence of zero ordinates is assumed. The unweighted bound $P(n)=O_{\varepsilon,q}(n^{1/2+\varepsilon})$ for every $\varepsilon>0$ remains equivalent to that individual GRH. [Weight theorem in English](weights.en.md) · [Proof of the frequency bounds](weight-shift-distribution.md) · [Unweighted equivalence](index-inversion.md)
 
-## Verify the release
+<a id="verify-the-release"></a>
+
+## Reproduce the finite checks
 
 From the repository root, with Python 3 and its standard library:
 
@@ -57,26 +65,20 @@ python -B verify.py
 
 The quick replay checks every factorial error through the first negative value in each field and compares the original ideal indices with the prime product at eight cutoffs per field. For the least-common-multiple lattice it checks 17 weights at 258 cutoffs in each field, giving **8,772 exact comparisons**. The extended replay recomputes the centering constants, low zeros and mixed first moment using interval arithmetic. The oscillation theorems have written proofs. The Lean file proves three finite-sum and limit lemmas, including an obstruction to a uniform square-root bound as weights converge to the unit mass at 1, given the established excursions of $P$. [Verification commands and dependencies](REPRODUCE.md) · [Lean source](WeightObstruction.lean)
 
-## Research contribution
+## Earlier calculations
 
-Lamoureux connected the asymptotics of number-field factorials to zeros of the Dedekind zeta function. Diaz and Normanyo obtained explicit main terms for a class of ideal-valued factorials. On the prime-counting side, Kisilevsky and Rubinstein bounded the magnitude of discrepancies for Chebotarev sets, and Ng computed conditional prime-race densities for these very two cubic fields. [Lamoureux](https://digitalcommons.lib.uconn.edu/dissertations/412/) · [Diaz–Normanyo](https://arxiv.org/abs/2603.13720) · [Kisilevsky–Rubinstein, Theorem 1](https://arxiv.org/abs/1112.4945) · [Ng, §5.4.4](https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf#page=105)
-
-Here the lattice index isolates the contribution of unramified prime ideals of residue degree one. This identifies an error term that can be computed from integer minors and studied through the values of $\zeta$ at zeros of the field's Artin $L$-function. Adapting the discrete-moment method of Li and a stationary-phase estimate of Gonek gives the two-sided bound above with normalized coefficient at least one, unconditionally in each field. [Index identity and oscillation proof](main-theorem.en.md) · [Li](https://doi.org/10.4153/S0008414X20000577) · [Gonek](https://people.math.rochester.edu/faculty/gonek/papers/5-MVZDrvs.pdf)
-
-The related least-common-multiple lattice shows how a weight affects signs while the field and its prime data stay fixed. At zero damping, an exact cancellation leaves an eventually negative sum. Every fixed positive damping exponent gives arbitrarily large excursions of both signs after division by $\sqrt n$. [Proof for the weighted sums](weights.en.md) · [Comparison with Ng's statistic](weight-literature.md)
-
-A separate exploration compares tools from `grh-lean` for iterated theta lifts with the discriminant −23 example. [Which hypotheses apply (in Japanese)](upstream.md)
+The derivation of the factorial index at −23 and the initial theta-lift experiments are kept under their original filenames. The finite unitary group calculations later developed into a separate project. [Index derivation](INDEX.md) · [Theta-lift experiments](RESULTS.md) · [Early finite unitary example](finite/README.md) · [Current finite unitary project](https://github.com/sugish/finite-unitary-theta-stability) · [Comparison with upstream Lean hypotheses](upstream.md)
 
 ## Questions for independent review
 
-Two proof checks reconstruct the analytic steps from their inputs. The first derives the real main terms and the power saving in the imaginary parts of the mixed moments. The second traces the signs from a nonnegative smoothing kernel to individual integers, including the order of limits for fixed $h>0$. Both identify where they use existing analytic results. [Mixed-moment check](review-mixed-moment.md) · [Passage to integers](review-unsmoothing.md)
+Two notes from this project reconstruct the analytic steps from their inputs. The first derives the real main terms and the power saving in the imaginary parts of the mixed moments. The second traces the signs from a nonnegative smoothing kernel to individual integers, including the order of limits for fixed $h>0$. Both identify where they use existing analytic results. [Mixed-moment check](review-mixed-moment.md) · [Passage to integers](review-unsmoothing.md)
 
-Three places where an independent check would be particularly valuable:
+External expert review is open. References to earlier proofs of these bounds would help establish priority. We particularly welcome checks of these three steps.
 
 1. The ramified-prime correction in the passage from the lattice to the primitive logarithmic derivative. [Factorial lattice proof](main-theorem.en.md)
 2. The sign of the linear term in the mixed moment and the error bound for its imaginary part. [Contour calculation](factorial-zero-moment.md)
 3. The uniform tail estimate when zero phases are approximated simultaneously, and the step from the smoothed sum back to integer indices. [Oscillation argument](factorial-oscillation-rate.md)
 
-Please include the equation or command and the release tag when reporting a discrepancy. [Open a review issue](https://github.com/sugish/cubic-lattice-oscillations/issues/new)
+Please include the equation or command and the release tag or commit when reporting a discrepancy. [Open a review issue](https://github.com/sugish/cubic-lattice-oscillations/issues/new)
 
 [Japanese summary](README.ja.md)

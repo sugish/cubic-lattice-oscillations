@@ -1,19 +1,25 @@
 # 二つの三次体で階乗格子の指数はどこまで振れるか
 
-[English](README.md) · [研究の位置づけ](#研究の位置づけ) · [主定理の証明](factorial-oscillation-rate.md) · [検算手順](REPRODUCE.md)
+判別式 **−23 と −31** の各三次体で、階乗格子の対数指数から主項を引いた値はどこまで振れるでしょうか。任意の固定した $0<b<1$ に対し、$b\sqrt n\log\log\log n$ を超える正の振れと、同じ大きさを超える負の振れが、それぞれ無限回あります。この定理は無条件に成り立ちます。初めて負になる整数は −23 では **$n=585$**、−31 では **$n=8{,}995$** です。
 
-整数行列から計算できる格子の指数は、予想される主項からどれほど離れるでしょうか。判別式 **−23 と −31** の三次体では、指数の対数から主項を引いた値が、$`\sqrt n\log\log\log n`$ の規模で正負の両側に無限回振れます。これは各体について成り立つ無条件の結果です。
+第二の対象は、最小公倍数から作る格子です。重みの減衰指数が $h=0$ のとき、正規化した和は負の定数に収束します。任意の $h>0$ に固定すると、同じ和は正負の両側にいくらでも大きく振れます。この結果も両方の体で無条件です。
 
-**なぜGRHを仮定せずに示せるのか。** 臨界線より右のArtin零点に由来する極が誤差項のメリン変換に残れば、その極から正負の大きな振れが従います。そのような極がすべて相殺される場合は、臨界線上のArtin零点でリーマンゼータ関数の値を足し合わせた混合平均から、両方向の振動を導きます。[階乗格子の主定理の証明](factorial-oscillation-rate.md)
+| 結果 | 証明・計算 | 引用版 |
+|---|---|---|
+| 階乗格子の両側への無限回の振動 | [階乗格子の主定理と証明](factorial-oscillation-rate.md) | [v0.1 の主定理](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/main-theorem.en.md) |
+| 最小公倍数格子で減衰指数が符号に与える効果 | [重みの定理と証明](WEIGHTS.md) | [v0.1 の重みの定理](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/weights.en.md) |
+| 階乗格子の最初の負値 585 と 8,995 | [有限検算と中心定数の入力](REPRODUCE.md#first-negative-centered-factorial-indices) | [c83a13a の検算](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/REPRODUCE.md#first-negative-centered-factorial-indices) |
+| −23 の Artin $L$ 関数の GRH を仮定した、正の振れに続く負の振れまでの間隔 | [間隔の上界と証明](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice) | [c83a13a の系](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/main-theorem.en.md#ordered-excursions-for-the-factorial-lattice) |
 
-関連する最小公倍数の格子では、その対数指数を足し合わせる際にテータ係数に掛ける重み $`d^{-h}`$ が、和の符号を左右します。
+[English](README.md) · [研究の位置づけ](#研究の位置づけ) · [検算手順](REPRODUCE.md) · [独立した検証をお願いしたい点](#特に確認していただきたい箇所)
 
-| 重みの指数 | $`S_h(n)/\sqrt n`$ の振る舞い（いずれの体でも無条件） |
-|---|---|
-| $`h=0`$ | 負の定数 $`-L^*(1/2)`$ に収束し、十分大きい $`n`$ では常に負。 |
-| どれほど小さくても固定した $`h>0`$ | 正負の両側にいくらでも大きく振れる。 |
+## 研究の位置づけ
 
-ここで $`L^*`$ は、その体の標準 Artin $`L`$ 関数から分岐素数のオイラー因子を除いたものです。[重み付き和の定義と証明](WEIGHTS.md)
+数体の階乗とゼータ零点の関係には先行研究があります。Lamoureux は数体の階乗の漸近式をデデキントゼータ関数の零点と結び、Diaz と Normanyo はイデアルに値を取る階乗の一群について主項を明示しました。素数の個数については、Kisilevsky と Rubinstein がチェボタレフ集合の計数誤差の絶対値に下界を与え、Ng は今回と同じ二つの三次体で素数レースの密度を仮定付きで計算しています。[Lamoureux](https://digitalcommons.lib.uconn.edu/dissertations/412/)・[Diaz–Normanyo](https://arxiv.org/abs/2603.13720)・[Kisilevsky–Rubinstein の定理1](https://arxiv.org/abs/1112.4945)・[Ng の数表、§5.4.4](https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf#page=105)
+
+本稿の格子指数は、非分岐で剰余次数が1の素イデアルの寄与をちょうど取り出します。このため、整数の小行列式から計算できる指数の誤差を、その体の Artin $`L`$ 関数の零点における $`\zeta`$ の値からも調べられます。Li の離散モーメントの手法と Gonek の停留位相評価を用い、上記の正負両方向の振動下界を、各体で無条件に、正規化した係数が少なくとも1となる形で導きました。[指数の等式と振動の証明](main-theorem.en.md)・[Li](https://doi.org/10.4153/S0008414X20000577)・[Gonek](https://people.math.rochester.edu/faculty/gonek/papers/5-MVZDrvs.pdf)
+
+重みの定理では、$h=0$ での厳密な打ち消しと、固定した $h>0$ での両側振動から、減衰指数に応じた符号の変化を導きます。[Ng の素数レースとの比較](weight-literature.md)
 
 ## 元の階乗格子
 
@@ -37,7 +43,7 @@ $$
 
 ## テータ係数を少し弱めると何が変わるか
 
-最小公倍数の格子の、法に対する相対的な対数指数を $`P(x)`$、$`L^*`$ の係数を $`a(d)`$ とします。冒頭の表の重み付き和は $`S_h(x)=\sum_{d\le x}a(d)d^{-h}P(x/d)`$ です。固定した任意の $`h>0`$ で、上の階乗格子と同じ三重対数の振動下界が正負両側で成り立ちます。
+最小公倍数の格子の、法に対する相対的な対数指数を $`P(x)`$、$`L^*`$ の係数を $`a(d)`$ とします。ここで $L^*$ は標準 Artin $L$ 関数から分岐素数のオイラー因子を除いたものです。重み付き和は $`S_h(x)=\sum_{d\le x}a(d)d^{-h}P(x/d)`$ です。$h=0$ では $S_0(n)/\sqrt n\to -L^*(1/2)<0$。固定した任意の $`h>0`$ で、上の階乗格子と同じ三重対数の振動下界が正負両側で成り立ちます。
 
 対応する一つの $`L`$ 関数の GRH の下では、どの固定した $`h>0`$ でも $`S_h(n)>0`$ となる整数の下対数密度は正です。一方、$`h`$ をゼロに近づけると、その上対数密度は $`h`$ のどの固定冪よりも速くゼロに近づきます。零点の高さの線形独立性は使いません。重みを全て外した和の $`O_{\varepsilon,q}(n^{1/2+\varepsilon})`$ 評価は、全ての $`\varepsilon>0`$ について成り立つことが個別の GRH と同値で、未解決です。[重みと主定理](WEIGHTS.md)・[頻度の証明](weight-shift-distribution.md)・[無重みでの同値性](index-inversion.md)
 
@@ -51,22 +57,18 @@ python -B verify.py
 
 追加の区間計算では、両体の線形係数、低い零点、判別式 −23 の高さ 2,000 までの零点での混合平均を再現できます。振動定理の本体は紙上の証明です。Lean では、素数和の振動を入力に、重みが各点で 1 の点質量に近づくとき、すべての重みに共通する平方根上界が存在しないことを含む3補題を形式化しました。[再現手順と依存関係](REPRODUCE.md)・[Lean の3補題](WeightObstruction.lean)
 
-## 研究の位置づけ
+## 初期の計算記録
 
-数体の階乗とゼータ零点の関係には先行研究があります。Lamoureux は数体の階乗の漸近式をデデキントゼータ関数の零点と結び、Diaz と Normanyo はイデアルに値を取る階乗の一群について主項を明示しました。素数の個数については、Kisilevsky と Rubinstein がチェボタレフ集合の計数誤差の絶対値に下界を与え、Ng は今回と同じ二つの三次体で素数レースの密度を仮定付きで計算しています。[Lamoureux](https://digitalcommons.lib.uconn.edu/dissertations/412/)・[Diaz–Normanyo](https://arxiv.org/abs/2603.13720)・[Kisilevsky–Rubinstein の定理1](https://arxiv.org/abs/1112.4945)・[Ng の数表、§5.4.4](https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf#page=105)
-
-本稿の格子指数は、非分岐で剰余次数が1の素イデアルの寄与をちょうど取り出します。このため、整数の小行列式から計算できる指数の誤差を、その体の Artin $`L`$ 関数の零点における $`\zeta`$ の値からも調べられます。Li の離散モーメントの手法と Gonek の停留位相評価を用い、上記の正負両方向の振動下界を、各体で無条件に、正規化した係数が少なくとも1となる形で導きました。[指数の等式と振動の証明](main-theorem.en.md)・[Li](https://doi.org/10.4153/S0008414X20000577)・[Gonek](https://people.math.rochester.edu/faculty/gonek/papers/5-MVZDrvs.pdf)
-
-最小公倍数を使う格子では、同じ体と素数のデータのまま、重みが符号に与える影響を調べられます。重みの指数がゼロなら厳密な打ち消しが起こり、和は十分先で常に負になります。どれほど小さくても正の指数に固定すれば、平方根で割った和が正負の両側にいくらでも大きく振れます。[重み付きの和の証明](weights.en.md)・[Ng の素数レースとの比較](weight-literature.md)
-
-研究の過程では、`grh-lean` の反復テータ持ち上げの手法を判別式 −23 の例に適用することも検討しました。[上流の定理との仮定の照合](upstream.md)
+判別式 −23 での階乗格子の指数の導出と、テータ持ち上げの探索記録は、当時のファイル名で参照できます。このうち有限ユニタリ群の研究は、その後独立したリポジトリで発展しました。[指数の導出](INDEX.md)・[テータ持ち上げの実験記録](RESULTS.md)・[有限ユニタリ群の初期例](finite/README.md)・[有限ユニタリ群の現行リポジトリ](https://github.com/sugish/finite-unitary-theta-stability)・[上流の Lean 定理との仮定の照合](upstream.md)
 
 ## 特に確認していただきたい箇所
 
-零点上の混合平均について主項の符号と虚部の誤差を導き直し、平滑化で得た正負の振れが整数に戻っても保たれる条件を検証しました。各ノートに、出発点にした解析公式と、そこから導いた評価を記しています。[混合平均の再導出](review-mixed-moment.md)・[平滑化から整数に戻す手順](review-unsmoothing.md)
+本プロジェクトの検証ノートでは、零点上の混合平均について主項の符号と虚部の誤差を導き直し、平滑化で得た正負の振れが整数に戻っても保たれる条件を検証しました。各ノートに、出発点にした解析公式と、そこから導いた評価を記しています。[混合平均の再導出](review-mixed-moment.md)・[平滑化から整数に戻す手順](review-unsmoothing.md)
+
+外部専門家による査読と、ここで示した振動下界の先行文献における優先関係は未確認です。特に次の三点についてご意見を歓迎します。
 
 1. 格子指数から原始 $`L`$ 関数の対数微分に移る際の分岐素数の補正。[格子からの導出](factorial-oscillation-rate.md)
 2. 混合平均の一次項の符号、および虚部の誤差が十分小さくなる箇所。[輪郭積分の計算](factorial-zero-moment.md)
 3. 多数の零点の位相をそろえた後の尾の評価と、平滑化した値から実際の整数に戻る箇所。[振動の証明](factorial-oscillation-rate.md)
 
-式や計算の食い違いにお気づきの際は、リリースタグと該当する式またはコマンドを添えてお知らせください。[レビュー用の GitHub Issues](https://github.com/sugish/cubic-lattice-oscillations/issues/new)
+式や計算の食い違いにお気づきの際は、リリースタグまたはコミットと、該当する式またはコマンドを添えてお知らせください。[レビュー用の GitHub Issues](https://github.com/sugish/cubic-lattice-oscillations/issues/new)

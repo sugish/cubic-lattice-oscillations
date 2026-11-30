@@ -1,5 +1,7 @@
 # 位数 3 の指標を有限ユニタリ・テータ対応で三回持ち上げる
 
+このノートは有限ユニタリ群のテータ持ち上げを三段まで計算した初期の記録です。全階数での整数係数による復元と境界階数の必要十分条件は、独立したリポジトリにまとめています。[有限ユニタリ群の現行研究](https://github.com/sugish/finite-unitary-theta-stability)・[境界での指標値の復元](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary)
+
 有限体上の Weil 表現から出発すると、非自明な二つの 3 次指標は三段のリフト後も区別できる。両者の差指標が生成するイデアルは各段で正確に $`(1-\zeta_3)`$ になる。一方、同じ表現の次元は $`1,6,45`$ と変化する。この違いは、テータ対応で整数の何を測るかによって付値の挙動が変わる具体例になる。
 
 ## 群と規格化
