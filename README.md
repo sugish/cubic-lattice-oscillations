@@ -1,6 +1,6 @@
 # Oscillations of factorial lattices in two cubic fields
 
-[Japanese summary](README.ja.md) · [Research contribution](#research-contribution) · [Proof in English](main-theorem.en.md) · [Questions for independent review](#questions-for-independent-review) · [Reproduce the calculations](REPRODUCE.md)
+[Research contribution](#research-contribution) · [Proof in English](main-theorem.en.md) · [Questions for independent review](#questions-for-independent-review) · [Reproduce the calculations](REPRODUCE.md)
 
 How far can the index of an explicitly constructed integer lattice move away from its main term? For the cubic fields of discriminants **−23 and −31**, the centered logarithmic index exceeds a constant times $\sqrt n\log\log\log n$ in **both directions**, infinitely often. The two assertions hold separately in each field. The proof is unconditional.
 
@@ -78,3 +78,5 @@ Three places where an independent check would be particularly valuable:
 3. The uniform tail estimate when zero phases are approximated simultaneously, and the step from the smoothed sum back to integer indices. [Oscillation argument](factorial-oscillation-rate.md)
 
 Please include the equation or command and the release tag when reporting a discrepancy. [Open a review issue](https://github.com/sugish/cubic-lattice-oscillations/issues/new)
+
+[Japanese summary](README.ja.md)
