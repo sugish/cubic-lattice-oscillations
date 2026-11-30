@@ -12,16 +12,17 @@ ROOT = Path(__file__).resolve().parent
 
 def check_constants():
     from flint import arb
+    from factorial_first_negative import CENTER_TICKS, SCALE
     from index_constant import certified_constant
 
     epstein_constants = run_path(str(ROOT / "index-independent.py"))["constants"]
-    for q, reference in ((23, "-1.91042113365394271"), (31, "-1.78302610561450235")):
+    for q, center in CENTER_TICKS.items():
         centered, correction, base = certified_constant(q)
         epstein = epstein_constants(q)
         for left, right in zip((base, correction, centered), epstein):
             assert left.overlaps(right), (q, left, right)
         for computed in (centered, epstein[2]):
-            assert abs(computed - arb(reference)) < arb("1e-17"), (q, computed)
+            assert abs(computed * SCALE - center) < 1, (q, computed)
         print(f"q={q}: c by Mellin {centered}, by Epstein {epstein[2]}", flush=True)
 
 
@@ -40,7 +41,9 @@ def main():
                 raise
             parser.error("the extended run requires python-flint==0.9.0 (see REPRODUCE.md)")
 
+    from factorial_first_negative import main as first_negatives
     from weight_replay import run
+    first_negatives()
     for q in (23, 31):
         run(q, [4096, 8192], through=256)
     print("Passed 8,772 exact comparisons (2 fields x 17 weights x 258 cutoffs).", flush=True)

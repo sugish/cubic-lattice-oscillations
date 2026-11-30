@@ -92,6 +92,18 @@ $`-1/\rho=i/\gamma+O(\gamma^{-2})`$ に替える誤差は有界である。実�
 
 $`n_\pm=\lfloor e^{u_\pm}\rfloor`$ は無限に向かい、$`\log_3 n_\pm\le\log\log(Y+2)\le(1+\eta)\log T+O_\eta(\log\log T)`$。$`E_q`$ の $`O(\sqrt n)`$、桁和の $`O(\log(2n))`$、実数 $`x`$ と $`\lfloor x\rfloor`$ の中心の差 $`O(1)`$ は、すべて $`\sqrt n\log_3 n`$ で割ると消える。$`\eta\downarrow0`$ で (1) が従う。
 
+## 判別式 −23 の階乗格子における正負の振れの間隔
+
+$q=23$ の標準 Artin $L$ 関数について GRH を仮定する。$E(n)=D_n-c_{23}n$ とおく。任意の固定した $0<b,\theta<1$ に対し、$n_+\to\infty$ となる整数対 $n_+<n_-$ の列を取り、各対で次の三つを同時に満たせる。
+
+$$
+E(n_+)>b\sqrt{n_+}\log_3 n_+,\qquad
+E(n_-)<-b\sqrt{n_-}\log_3 n_-,\qquad
+n_--n_+\ll_{b,\theta}\frac{n_+}{(\log\log n_+)^\theta}.
+$$
+
+両符号で同じ核の台を $[-1/2,1/2]$ に取ると、(5) の主係数が保たれ、床を取っても順序が保たれて $n_--n_+\ll n_+/T$ となる。$0<\eta<\min(1/2,1/b-1,1/\theta-1)$ を先に固定する。再現時刻の上界 $Y\le TQ^l$ から $\log\log n_+\le\log Y\ll_\eta T^{1+\eta}\log^2(2T)$ を得る。$\theta(1+\eta)<1$ は間隔の評価を、$b(1+\eta)<1$ は同じ対での振幅の評価を与える。仮定は (2) まで弱められる。右半平面に相殺されない極が残る場合の近接性は未確定である。[英語の証明](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice)・[重み付き和の間隔評価](weight-shift-rate.md#位相の再現時刻と整数への移行)
+
 ## 固定閾値を越える整数の頻度
 
 条件 (2) の下では、任意の固定 $`B>0`$ に対して $`W_n=(D_n-c_qn)/\sqrt n>B`$ の整数集合と $`W_n<-B`$ の整数集合はいずれも正の下対数密度を持つ。ここでは (1) の証人の間隔だけから密度を推定せず、平均二乗と非負核を使う。

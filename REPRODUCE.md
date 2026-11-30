@@ -8,7 +8,24 @@ Run these commands in the root of the clone. The Python commands use assertions,
 python -B verify.py
 ```
 
-This uses the Python standard library. For each field the program compares an integer-matrix calculation of the lattice index with its predicted prime exponents at every cutoff from 1 to 256 and at 4096 and 8192. Each of the 17 weight choices gives one comparison per cutoff, for **8,772 exact comparisons** in all. Only the decimal values printed for two sample cutoffs use floating point. The assertions compare exponents as integers or rational numbers. [Finite-check code](weight_replay.py)
+Both checks use the Python standard library.
+
+### First negative centered factorial indices
+
+The quantity tested is $E_q(n)=\log(I_n/M_n)-c_qn$, where $I_n$ is the index of the original factorial ideal. The verifier proves $E_q(n)>0$ at every positive integer before the displayed first negative.
+
+| Field discriminant | First negative $N$ | $E_q(N-1)$, rounded | $E_q(N)$, rounded |
+|---|---:|---:|---:|
+| −23 | 585 | +2.404910 | −0.446843 |
+| −31 | 8,995 | +5.072124 | −2.249274 |
+
+To run just this check, use `python -B factorial_first_negative.py`. For each unramified prime $p\le N$, the verifier compares the Fourier coefficient $a(p)$ with the number of roots of the defining cubic modulo $p$, minus one. It then uses the degree-one prime ideal formula $I_n=\prod_{p\ne q} p^{(a(p)+1)v_p(n!)}$. Each power of $p$ dividing $n$ contributes $a(p)\log p$ to the increment of $\log(I_n/M_n)$. The logarithm bounds are obtained by rounding the correctly rounded 50-digit decimal logarithm to a grid of step $10^{-17}$ and allowing one full grid step on either side. All subsequent interval additions and multiplications by integers are exact. The quick run takes the published bounds on $c_q$ as inputs. The extended run checks that both independently computed enclosures for each $c_q$ lie within the interval used here. [Degree-one formula](main-theorem.en.md#reducing-the-lattice-to-a-mellin-transform) · [Published intervals](factorial-oscillation-rate.md) · [Verifier](factorial_first_negative.py)
+
+At each of $q-1,q,q+1,q^2-1,q^2,q^2+1,N-1,N$, the program also computes $I_n$ directly as the gcd of the three-row minors of the six ideal generators and checks the prime product as an integer. It verifies $(q-1)v_q(n!)=n-s_q(n)$, where $s_q(n)$ is the base-$q$ digit sum. [Cubic matrix at −23](index_lcm.py) · [Cubic matrix at −31](index_second_field.py)
+
+### Weighted sums for the least-common-multiple lattice
+
+For each field the program compares an integer-matrix calculation of the lattice index with its predicted prime exponents at every cutoff from 1 to 256 and at 4096 and 8192. Each of the 17 weight choices gives one comparison per cutoff, for **8,772 exact comparisons** in all. Only the decimal values printed for two sample cutoffs use floating point. The assertions compare exponents as integers or rational numbers. [Finite-check code](weight_replay.py)
 
 ## Interval computations
 

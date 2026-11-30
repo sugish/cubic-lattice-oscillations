@@ -26,14 +26,14 @@ D_n-c_qn>b\sqrt n\,\log\log\log n,\qquad
 D_n-c_qn<-b\sqrt n\,\log\log\log n.
 $$
 
-| Discriminant | Centering coefficient $c_q$ (rounded) |
-|---|---:|
-| −23 | −1.91042113365394271 |
-| −31 | −1.78302610561450235 |
+| Discriminant | Centering coefficient $c_q$ (rounded) | First positive integer $n$ with $D_n-c_qn<0$ |
+|---|---:|---:|
+| −23 | −1.91042113365394271 | 585 |
+| −31 | −1.78302610561450235 | 8,995 |
 
 Two interval computations enclose each coefficient. The proof of oscillation uses a mixed first moment of $\zeta(\rho)$ over zeros of the standard two-dimensional Artin $L$-function. It covers both possibilities for zeros to the right of the critical line. The coefficient 1 is a lower bound for the normalized positive and negative amplitudes. Its optimality is open. [Proof in English](main-theorem.en.md) · [Full derivation and constants (Japanese)](factorial-oscillation-rate.md) · [Mixed first moment](factorial-zero-moment.md)
 
-For discriminant $-23$, assume GRH for this field's Artin $L$-function and fix $0<b<1$. There are pairs $n_+<n_-$ where the centered index exceeds $b\sqrt{n_+}\log_3 n_+$ and then falls below $-b\sqrt{n_-}\log_3 n_-$, with $n_+\to\infty$ and $n_-/n_+\to1$. [Conditional corollary for the factorial index](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice)
+For discriminant $-23$, assume GRH for this field's Artin $L$-function. For any fixed $0<b,\theta<1$ there are pairs $n_+<n_-$ where the centered index exceeds $b\sqrt{n_+}\log_3 n_+$ and then falls below $-b\sqrt{n_-}\log_3 n_-$. As $n_+\to\infty$, their gap satisfies $n_--n_+\ll_{b,\theta} n_+/(\log\log n_+)^\theta$. [Conditional corollary for the factorial index](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice)
 
 ## What changes when the theta coefficients are damped?
 
@@ -55,7 +55,7 @@ From the repository root, with Python 3 and its standard library:
 python -B verify.py
 ~~~
 
-The quick replay compares exact prime exponents from two constructions at 258 cutoffs, with 17 weights in each field: **8,772 comparisons**. The extended replay evaluates the centering constants, low zeros and the mixed first moment using interval arithmetic. The analytic oscillation theorems have written proofs. The Lean file proves three finite-sum and limit lemmas: taking the established excursions of $P$ as input, it rules out a uniform square-root bound as weights converge pointwise to the unit mass at 1. [Verification commands and dependencies](REPRODUCE.md) · [Lean source](WeightObstruction.lean)
+The quick replay checks every factorial error through the first negative value in each field and compares the original ideal indices with the prime product at eight cutoffs per field. For the least-common-multiple lattice it checks 17 weights at 258 cutoffs in each field, giving **8,772 exact comparisons**. The extended replay recomputes the centering constants, low zeros and mixed first moment using interval arithmetic. The oscillation theorems have written proofs. The Lean file proves three finite-sum and limit lemmas, including an obstruction to a uniform square-root bound as weights converge to the unit mass at 1, given the established excursions of $P$. [Verification commands and dependencies](REPRODUCE.md) · [Lean source](WeightObstruction.lean)
 
 ## Research contribution
 
