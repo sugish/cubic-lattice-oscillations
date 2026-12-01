@@ -1,8 +1,17 @@
 # Oscillations of factorial lattices in two cubic fields
 
-How far does a lattice index move above and below its main term? In each of the cubic fields of discriminants **−23 and −31**, the centered logarithmic index of the factorial lattice makes positive and negative excursions of size at least $b\sqrt n\log\log\log n$ infinitely often, for every fixed $0<b<1$. The theorem is unconditional. The first negative value occurs at **$n=585$** for −23 and **$n=8{,}995$** for −31.
+When does the logarithmic index of a factorial lattice first fall below its main term? In these two cubic fields the error stays positive up to the integer just before each crossing. [日本語](README.ja.md)
 
-In a second lattice built from least common multiples, the normalized weighted sum tends to a negative constant at damping exponent $h=0$. For every fixed $h>0$, it takes arbitrarily large positive and negative values. This also holds unconditionally in both fields.
+| Field discriminant | Last positive error before the crossing | First negative error |
+|---|---:|---:|
+| −23 | $n=584$, +2.404910 | $n=585$, −0.446843 |
+| −31 | $n=8{,}994$, +5.072124 | $n=8{,}995$, −2.249274 |
+
+The errors are rounded to six decimal places. From the repository root, run `python -B factorial_first_negative.py` to check the sign at every positive integer through each crossing using the published intervals for the centering constants. [Finite check and inputs](REPRODUCE.md#first-negative-centered-factorial-indices)
+
+How large do the later excursions get? In each field, for every fixed $0<b<1$, the error exceeds $b\sqrt n\log\log\log n$ infinitely often and falls below $-b\sqrt n\log\log\log n$ infinitely often. The proof is unconditional. [Factorial lattice theorem](main-theorem.en.md)
+
+A second theorem studies a lattice built from least common multiples. With damping exponent $h=0$, its weighted sum divided by $\sqrt n$ tends to a negative constant. For every fixed $h>0$, that ratio takes arbitrarily large positive and negative values. Both conclusions hold unconditionally in each field. [Weight theorem](weights.en.md#unconditional-sign-and-oscillation)
 
 | Result | Proof or computation | Version to cite |
 |---|---|---|
@@ -32,12 +41,9 @@ D_n-c_qn>b\sqrt n\,\log\log\log n,\qquad
 D_n-c_qn<-b\sqrt n\,\log\log\log n.
 $$
 
-| Discriminant | Centering coefficient $c_q$ (rounded) | First positive integer $n$ with $D_n-c_qn<0$ |
-|---|---:|---:|
-| −23 | −1.91042113365394271 | 585 |
-| −31 | −1.78302610561450235 | 8,995 |
+The centering coefficients in the opening example are $c_{23}\approx-1.91042113365394271$ and $c_{31}\approx-1.78302610561450235$. Two interval computations enclose each coefficient. [Centering intervals and replay](REPRODUCE.md#interval-computations)
 
-Two interval computations enclose each coefficient. If a zero of the Artin $L$-function to the right of the critical line contributes an uncancelled pole, that pole forces the two-sided oscillation. If all such poles cancel, a mixed first moment of $\zeta(\rho)$ over Artin zeros on the critical line supplies the bound. The coefficient 1 is a lower bound for the normalized positive and negative amplitudes. Its optimality is open. [Proof in English](main-theorem.en.md) · [Full derivation and constants (Japanese)](factorial-oscillation-rate.md) · [Mixed first moment](factorial-zero-moment.md)
+If a zero of the Artin $L$-function to the right of the critical line contributes an uncancelled pole, that pole forces the two-sided oscillation. If all such poles cancel, a mixed first moment of $\zeta(\rho)$ over Artin zeros on the critical line supplies the bound. The coefficient 1 is a lower bound for the normalized positive and negative amplitudes. Its optimality is open. [Proof in English](main-theorem.en.md) · [Full derivation and constants (Japanese)](factorial-oscillation-rate.md) · [Mixed first moment](factorial-zero-moment.md)
 
 For discriminant $-23$, assume GRH for this field's Artin $L$-function. For any fixed $0<b,\theta<1$ there are pairs $n_+<n_-$ where the centered index exceeds $b\sqrt{n_+}\log_3 n_+$ and then falls below $-b\sqrt{n_-}\log_3 n_-$. As $n_+\to\infty$, their gap satisfies $n_--n_+\ll_{b,\theta} n_+/(\log\log n_+)^\theta$. [Conditional corollary for the factorial index](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice)
 
@@ -80,5 +86,3 @@ External expert review is open. References to earlier proofs of these bounds wou
 3. The uniform tail estimate when zero phases are approximated simultaneously, and the step from the smoothed sum back to integer indices. [Oscillation argument](factorial-oscillation-rate.md)
 
 Please include the equation or command and the release tag or commit when reporting a discrepancy. [Open a review issue](https://github.com/sugish/cubic-lattice-oscillations/issues/new)
-
-[Japanese summary](README.ja.md)
