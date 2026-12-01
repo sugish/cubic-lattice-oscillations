@@ -17,7 +17,7 @@ Hiroki Sugishitaによる英語原稿 *Two-sided oscillations of factorial latti
 
 | 結果 | 証明・計算 | 引用版 |
 |---|---|---|
-| 階乗格子の両側への無限回の振動 | [英文論文](paper/factorial-oscillations.pdf)・[日本語の証明](factorial-oscillation-rate.md) | [12月1日稿の固定版・定理1.1](https://github.com/sugish/cubic-lattice-oscillations/blob/c7124ab4d2747de5fb6d13497ae73c912c55735b/paper/factorial-oscillations.pdf) |
+| 階乗格子の両側への無限回の振動 | [英文論文](paper/factorial-oscillations.pdf)・[日本語の証明](factorial-oscillation-rate.md) | [12月1日稿の固定版・定理1.1](https://github.com/sugish/cubic-lattice-oscillations/blob/5cc37db1061ab7b58b48252406f54478c6d8aff5/paper/factorial-oscillations.pdf) |
 | 最小公倍数格子で減衰指数が符号に与える効果 | [重みの定理と証明](WEIGHTS.md) | [v0.1 の重みの定理](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/weights.en.md) |
 | 階乗格子の最初の負値 585 と 8,995 | [有限検算と中心定数の入力](REPRODUCE.md#first-negative-centered-factorial-indices) | [c83a13a の検算](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/REPRODUCE.md#first-negative-centered-factorial-indices) |
 | −23 の Artin $L$ 関数の GRH を仮定した、正の振れに続く負の振れまでの間隔 | [間隔の上界と証明](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice) | [c83a13a の系](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/main-theorem.en.md#ordered-excursions-for-the-factorial-lattice) |
