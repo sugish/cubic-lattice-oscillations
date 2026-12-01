@@ -1,6 +1,8 @@
 # Oscillations of factorial lattices in two cubic fields
 
-When does the logarithmic index of a factorial lattice first fall below its main term? In these two cubic fields the error stays positive up to the integer just before each crossing. [日本語](README.ja.md)
+Hiroki Sugishita, *Two-sided oscillations of factorial lattice indices in two complex cubic fields* (December 1, 2026). Theorem 1.1 gives the unconditional two-sided bound. [Read the paper (PDF, Theorem 1.1 on p. 1)](paper/factorial-oscillations.pdf) · [LaTeX sources](paper/) · [日本語](README.ja.md)
+
+When does the logarithmic index of a factorial lattice first fall below its main term? In these two cubic fields the error stays positive up to the integer just before each crossing.
 
 | Field discriminant | Last positive error before the crossing | First negative error |
 |---|---:|---:|
@@ -15,7 +17,7 @@ A second theorem studies a lattice built from least common multiples. With dampi
 
 | Result | Proof or computation | Version to cite |
 |---|---|---|
-| Factorial lattice, both signs infinitely often | [Oscillation theorem and proof](main-theorem.en.md) | [v0.1, factorial theorem](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/main-theorem.en.md) |
+| Factorial lattice, both signs infinitely often | [Paper](paper/factorial-oscillations.pdf) · [Web proof](main-theorem.en.md) | [December 1 manuscript, Theorem 1.1](https://github.com/sugish/cubic-lattice-oscillations/blob/c7124ab4d2747de5fb6d13497ae73c912c55735b/paper/factorial-oscillations.pdf) |
 | Least-common-multiple lattice, change of sign behavior under damping | [Weight theorem and proof](weights.en.md#unconditional-sign-and-oscillation) | [v0.1, weight theorem](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/weights.en.md) |
 | First negative factorial indices, 585 and 8,995 | [Finite interval check and centering inputs](REPRODUCE.md#first-negative-centered-factorial-indices) | [c83a13a, verification](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/REPRODUCE.md#first-negative-centered-factorial-indices) |
 | Nearby positive then negative excursions at −23, assuming GRH for its Artin $L$-function | [Gap bound and proof](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice) | [c83a13a, corollary](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/main-theorem.en.md#ordered-excursions-for-the-factorial-lattice) |

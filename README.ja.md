@@ -1,5 +1,7 @@
 # 二つの三次体で階乗格子の指数はどこまで振れるか
 
+Hiroki Sugishitaによる英語原稿 *Two-sided oscillations of factorial lattice indices in two complex cubic fields*（2026年12月1日）では、格子指数の局所計算から整数列の無限振動までを一つの証明にまとめています。[英文論文PDF（定理1.1は1ページ目）](paper/factorial-oscillations.pdf)・[LaTeX原稿一式](paper/)
+
 階乗格子の対数指数が初めて主項を下回るのはいつでしょうか。判別式 −23 と −31 の三次体では、対数指数から主項を引いた誤差は、次の位置で初めて正から負に変わります。
 
 | 三次体の判別式 | 符号変化の直前の誤差 | 最初の負の誤差 |
@@ -15,7 +17,7 @@
 
 | 結果 | 証明・計算 | 引用版 |
 |---|---|---|
-| 階乗格子の両側への無限回の振動 | [階乗格子の主定理と証明](factorial-oscillation-rate.md) | [v0.1 の主定理](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/main-theorem.en.md) |
+| 階乗格子の両側への無限回の振動 | [英文論文](paper/factorial-oscillations.pdf)・[日本語の証明](factorial-oscillation-rate.md) | [12月1日稿の固定版・定理1.1](https://github.com/sugish/cubic-lattice-oscillations/blob/c7124ab4d2747de5fb6d13497ae73c912c55735b/paper/factorial-oscillations.pdf) |
 | 最小公倍数格子で減衰指数が符号に与える効果 | [重みの定理と証明](WEIGHTS.md) | [v0.1 の重みの定理](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/weights.en.md) |
 | 階乗格子の最初の負値 585 と 8,995 | [有限検算と中心定数の入力](REPRODUCE.md#first-negative-centered-factorial-indices) | [c83a13a の検算](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/REPRODUCE.md#first-negative-centered-factorial-indices) |
 | −23 の Artin $L$ 関数の GRH を仮定した、正の振れに続く負の振れまでの間隔 | [間隔の上界と証明](main-theorem.en.md#ordered-excursions-for-the-factorial-lattice) | [c83a13a の系](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/main-theorem.en.md#ordered-excursions-for-the-factorial-lattice) |

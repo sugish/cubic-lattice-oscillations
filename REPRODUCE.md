@@ -1,6 +1,6 @@
 # Reproducing the finite checks
 
-Run these commands in the root of the clone. The Python commands use assertions, so run them with optimization disabled. The infinite oscillation statements have [analytic proofs](factorial-oscillation-rate.md).
+Run these commands in the root of the clone. The Python commands use assertions, so run them with optimization disabled. The [factorial lattice paper](paper/factorial-oscillations.pdf) proves Theorem 1.1 and lists the finite checks in Section 6. To rebuild it with Tectonic, run `tectonic paper/factorial-oscillations.tex` from the root, keeping both LaTeX source files in the same directory. [Japanese proof](factorial-oscillation-rate.md).
 
 ## Exact lattice computations
 
