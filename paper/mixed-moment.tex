@@ -1,0 +1,151 @@
+\section{The first moment over the Artin zeros}\label{sec:moment}
+
+The residues of the Mellin transform involve the value of the Riemann
+zeta function at a zero of the Artin function.  To control their
+phases the oscillation argument uses a main term for the real part of their
+sum and a power saving for its imaginary part.  We give the contour
+calculation for this particular pair of functions.  For the
+discrete-moment method in a more general setting, see Li
+\cite[\S6]{li}.
+
+\begin{proposition}\label{prop:moment}
+Let \(L=\zeta_K/\zeta\), \(Q=\sqrt q/(2\pi)\), and let \(m_\rho\)
+denote the multiplicity of a nontrivial zero of \(L\). Sum over distinct
+zeros and put \(M_q(T)=\sum_{0<\Im\rho\le T} m_\rho\zeta(\rho)\).
+For some \(c=c(q)>0\) and \(T\ge2\),
+\begin{align}
+ M_q(T)&=\frac{T}{\pi}\log\frac{QT}{e}
+        +\frac{T}{2\pi}\frac{L'}{L}(1)
+        +O_q\!\left(T e^{-c\sqrt{\log(2T)}}\right),
+               \label{eq:mixed-asymptotic}\\
+ \Im M_q(T)&=O_q(T^{3/4}). \label{eq:mixed-imaginary}
+\end{align}
+These assertions have no zero-location hypothesis.
+\end{proposition}
+
+\begin{proof}
+Throughout this calculation \(L\) is primitive, including its Euler
+factor \((1-q^{-s})^{-1}\) at \(q\). Define the real coefficients
+\[
+ G(s)=-\frac{L'}{L}(s)=\sum_{d\ge1}\lambda(d)d^{-s},
+ \qquad B(n)=\sum_{d\mid n}\lambda(d).
+\]
+In particular, \(\lambda(q^j)=\log q\) for \(j\ge1\).
+The local Euler factors give \(|\lambda(d)|\le2\Lambda(d)\), where
+\(\Lambda\) is the von Mangoldt function. Thus \(B(1)=0\) and
+\(|B(n)|\le2\log n\).
+
+Fix \(a=9/8\) and a height \(t_0\in[1,2]\) avoiding the zero
+ordinates. We may pick \(U\in[T,T+1]\) at distance
+\(\gg_q 1/\log(2T)\) from every zero ordinate. Indeed, the
+logarithmic derivative of the completed function \(Q^s\Gamma(s)L(s)\)
+has its order-one Hadamard expansion. Taking real parts at \(2+it\),
+using Stirling's formula and \(G(2+it)=O(1)\), gives
+\[
+ \sum_\rho\frac{m_\rho}{1+(t-\Im\rho)^2}\ll_q\log(2+|t|).
+\]
+Here \(0\le\Re\rho\le1\), so the summands compare to
+\(\Re(2+it-\rho)^{-1}\). Deleting short intervals about the
+\(O_q(\log(2T))\) ordinates near \([T,T+1]\) gives the desired \(U\).
+Subtracting the logarithmic derivatives at \(\sigma+iU\) and \(2+iU\)
+in the same expansion gives \(L'/L(\sigma+iU)\ll_q\log^2(2T)\)
+uniformly on \(1-a\le\sigma\le a\). Outside \(|\Im\rho-U|\le1\)
+the differences are bounded by a constant times the summands in the
+preceding display, and the remaining zeros are separated from \(U\).
+
+Take the positively oriented rectangle with vertical sides \(1-a,a\)
+and heights \(t_0,U\). Integrate \(\zeta(s)L'(s)/L(s)\) around it
+and divide by \(2\pi i\). A zero \(\rho\) of \(L\) contributes
+\(m_\rho\zeta(\rho)\), including zero when \(\zeta(\rho)=0\).
+The pole of \(\zeta\) and the trivial zeros of \(L\) are below the
+contour. The bottom edge costs \(O_q(1)\). For the right edge,
+integrate the absolutely convergent Dirichlet series termwise.
+The resulting bound is \(O(1)\), since
+\(\sum_{n\ge2}|B(n)|n^{-a}/\log n\) converges. On the top edge
+the zeta functional equation and convexity \cite[Ch.~5]{ik} give
+\(|\zeta(s)|\ll_\epsilon U^{5/8+\epsilon}\), so this edge costs
+\(O_q(T^{3/4})\).
+
+On \(s=1-a+it\), logarithmic differentiation of the functional
+equation of \(L\) gives, with \(\psi=\Gamma'/\Gamma\),
+\[
+ \frac{L'}{L}(s)=G(1-s)-2\log Q-\psi(s)-\psi(1-s)
+                =G(1-s)-2\log(Qt)+O_q(t^{-1}).
+\]
+Write \(\zeta(s)=\chi_\zeta(s)\zeta(1-s)\). Reversing the downward
+orientation of the left edge gives its contribution as
+\begin{equation}\label{eq:mixed-left}
+ \frac{1}{2\pi}\int_{t_0}^{U}\chi_\zeta(1-a+it)
+ \big\{2\log(Qt)\zeta(a-it)-(\zeta G)(a-it)\big\}\,dt
+ + O_q(U^{5/8}).
+\end{equation}
+For the error we used
+\(|\chi_\zeta(1-a+it)|\ll (1+t)^{a-1/2}\) and absolute convergence
+of \(\zeta(a-it)\).
+
+For real coefficients \(b(n)\ll_\epsilon n^\epsilon\), the
+stationary-phase estimate of Gonek \cite{gonek} in the form stated
+in \cite[\S3, following Eq.~(18)]{steuding} yields, for \(H\ge2\),
+\begin{equation}\label{eq:mixed-stationary}
+ \frac{1}{2\pi}\int_{t_0}^{H}\chi_\zeta(1-a+it)
+     \sum_{n\ge1}b(n)n^{-a+it}\,dt
+  =\sum_{n\le H/(2\pi)}b(n)+O_{b,\epsilon}(H^{5/8+\epsilon}).
+\end{equation}
+For the normalization, conjugate the left side and put \(w=a+it\).
+The factor \(\chi_\zeta(1-w)\) is
+\((2\pi)^{-w}\Gamma(w)(e^{\pi i w/2}+e^{-\pi i w/2})\).
+The term with negative sign in the exponent gives Gonek's sum with
+phase \(e^{-2\pi i n}=1\). The other term is bounded. In
+\eqref{eq:mixed-left} apply \eqref{eq:mixed-stationary} to \(b=B\)
+and to \(b=1\). For the latter, partial integration against
+\(2\log(Qt)\) evaluates this weight at each jump \(t=2\pi n\),
+with error \(O_{q,\epsilon}(U^{5/8+\epsilon}\log(2U))\).
+Replacing \(U\) by \(T\) crosses \(O_q(\log(2T))\) zeros counted
+with multiplicity. The same convexity estimate bounds their total
+contribution by \(O_q(T^{3/4})\). The corresponding change in the
+arithmetic cutoff costs \(O_q(\log(2T))\). Taking \(\epsilon\)
+sufficiently small, we obtain, for \(X=T/(2\pi)\),
+\begin{equation}\label{eq:mixed-arithmetic}
+ M_q(T)=2\sum_{n\le X}\log(2\pi Qn)-\sum_{n\le X}B(n)
+                 +O_q(T^{3/4}).
+\end{equation}
+Both finite sums are real. This proves \eqref{eq:mixed-imaginary}.
+
+It remains to evaluate the second sum. Since \(\zeta_K=\zeta L\),
+the prime ideal theorem for the fixed field \(K\) and the prime
+number theorem for \(\mathbb Q\) give, for a constant \(d>0\),
+\[
+ \Psi_L(y)=\sum_{n\le y}\lambda(n)
+   =\psi_K(y)-\psi_{\mathbb Q}(y)
+   \ll_q y e^{-d\sqrt{\log(2y)}}.
+\]
+Any exceptional real zero in the fixed-field estimate is absorbed
+by this error. Partial summation and the Abel limit at \(1\) give
+\(\sum_{n\ge1}\lambda(n)/n=G(1)\). The tail past \(Y\) is
+\(O_q((1+\sqrt{\log(2Y)})e^{-d\sqrt{\log(2Y)}})\).
+Split \(\sum_{n\le X}B(n)=\sum_{dk\le X}\lambda(d)\) at \(Y=\sqrt X\).
+For \(d\le Y\), replacing the floor by \(X/d\) costs
+\(O(\sum_{d\le Y}|\lambda(d)|)=O(Y)\). The complementary sum is
+\[
+ \sum_{k\le X/Y}\big\{\Psi_L(X/k)-\Psi_L(Y)\big\}
+    \ll_q X\log(2X)e^{-d\sqrt{\log(2Y)}}.
+\]
+It follows that \(\sum_{n\le X}B(n)=XG(1)
++O_q(Xe^{-c\sqrt{\log(2X)}})\) for a possibly smaller \(c>0\).
+Stirling's formula transforms the first sum of
+\eqref{eq:mixed-arithmetic} into
+\(2X(\log(2\pi QX)-1)+O_q(\log(2X))\).
+Since \(G(1)=-L'(1)/L(1)\), this gives \eqref{eq:mixed-asymptotic}.
+\end{proof}
+
+The estimate for $\sum_{n\le X}B(n)$ also gives the main term for
+the lattice index. By Proposition~\ref{prop:reduction},
+$b(n)=\sum_{m\le n}B(m)-G(1)n$, hence
+$D_n=c_qn+O_q(n\exp(-c\sqrt{\log(2n)}))$.
+
+If every \(L\)-zero with real part greater than \(1/2\) is a zero
+of \(\zeta\), the two functional equations and complex conjugation
+give the same inclusion for nontrivial zeros to the left of
+\(1/2\). In that case all off-line terms of \(M_q(T)\) vanish
+individually. Thus the same real leading coefficient \(1/\pi\) and
+the imaginary-part bound hold for the sum along the critical line.
