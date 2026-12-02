@@ -1,6 +1,6 @@
 # Oscillations of factorial lattices in two cubic fields
 
-Hiroki Sugishita, *Two-sided oscillations of factorial lattice indices in two complex cubic fields* (December 1, 2026). Theorem 1.1 gives the unconditional two-sided bound. [Read the paper (PDF, Theorem 1.1 on p. 1)](paper/factorial-oscillations.pdf) · [LaTeX sources](paper/) · [日本語](README.ja.md)
+Hiroki Sugishita, *Two-sided oscillations of factorial lattice indices in two complex cubic fields* (December 1, 2026). Theorem 1.1 gives the unconditional two-sided bound. [Read the paper (PDF, Theorem 1.1 on p. 1)](paper/factorial-oscillations.pdf) · [Zenodo DOI 10.5281/zenodo.24746133](https://doi.org/10.5281/zenodo.24746133) · [LaTeX sources](paper/) · [日本語](README.ja.md)
 
 When does the logarithmic index of a factorial lattice first fall below its main term? In these two cubic fields the error stays positive up to the integer just before each crossing.
 
