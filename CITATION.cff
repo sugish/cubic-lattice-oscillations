@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the following preprint when using this work."
+title: "Oscillations of factorial lattices in two cubic fields"
+authors:
+  - family-names: Sugishita
+    given-names: Hiroki
+repository-code: "https://github.com/sugish/cubic-lattice-oscillations"
+preferred-citation:
+  type: generic
+  authors:
+    - family-names: Sugishita
+      given-names: Hiroki
+  title: "Two-sided oscillations of factorial lattice indices in two complex cubic fields"
+  year: 2026
+  date-published: "2026-12-01"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.24746133"
+  url: "https://doi.org/10.5281/zenodo.24746133"
