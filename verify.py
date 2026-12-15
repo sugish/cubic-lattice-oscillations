@@ -1,4 +1,4 @@
-"""Replay the finite checks for the two cubic fields."""
+"""Replay the cubic lattice checks and, with --extended, the number-field examples."""
 
 from argparse import ArgumentParser
 from pathlib import Path
@@ -29,7 +29,7 @@ def check_constants():
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--extended", action="store_true",
-                        help="also run the Arb enclosures and finite zero sum")
+                        help="also run the Arb enclosures, finite zero sum and both number-field tables")
     args = parser.parse_args()
     if not __debug__:
         parser.error("verification requires Python assertions (disable optimization)")
@@ -51,7 +51,10 @@ def main():
     if args.extended:
         check_constants()
         for script in ("index_excursions.py", "weight_shift.py", "weight_31_zero.py",
-                       "factorial_zero_moment.py"):
+                       "factorial_zero_moment.py",
+                       "paper/number-fields/audit/check_finite.py",
+                       "paper/number-fields/audit/check_four_fields.py",
+                       "paper/number-fields/audit/check_gaussian.py"):
             print(f"Running {script}", flush=True)
             subprocess.run([sys.executable, "-B", script], cwd=ROOT, check=True)
         print("Passed the extended finite checks.")

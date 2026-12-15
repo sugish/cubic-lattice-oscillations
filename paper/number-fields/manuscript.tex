@@ -1,0 +1,820 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-sided oscillations in Stirling's formula for number field factorials},pdfauthor={Hiroki Sugishita}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\N}{\mathrm N}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\ord}{ord}
+\title{Two-sided oscillations in Stirling's formula\\for number field factorials}
+\author{Hiroki Sugishita\\[2pt]{\small Independent Researcher, Japan}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed number field of degree $d>1$, consider the error in
+Stirling's formula for the logarithmic norm of its factorial ideal.
+Subtract the contributions of real Dedekind zeta zeros in $(0,1)$
+and divide by $\sqrt n\log\log\log n$. Unconditionally, the upper
+limit is at least $(d-1)/2$ and the lower limit at most $-(d-1)/2$.
+A first moment of the Riemann zeta function at Dedekind zeta zeros
+recovers the original factorial sum and explains the loss of one
+degree. No subtraction is needed in the four fields tabulated by
+Lamoureux or in the cubic fields of discriminants $-23$ and $-31$.
+For a lattice selecting degree-one primes we also determine a
+correction of order $n^{1/\ell}$, where $\ell$ is the least prime
+divisor of the degree of the normal closure.
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11N37, Secondary 11R42, 11M26.\\
+\textit{Keywords.} Factorial ideals, Dedekind zeta functions, oscillation, mixed moments.
+
+\section{The size and sign of the remainder}\label{sec:intro}
+Let $K$ be a fixed number field of degree $d>1$ and absolute
+discriminant $\Delta$. Write $\N$ for the absolute ideal norm.
+The factorial ideal of the ring of integers $\OK$ and the logarithm
+of its norm are given by
+\[
+ \mathfrak f_K(n)=\prod_{\pp}\pp^{\sum_{j\ge1}
+       \lfloor n/(\N\pp)^j\rfloor},\qquad
+ F_K(n)=\log\N\mathfrak f_K(n).
+\]
+The product is over nonzero prime ideals. Write $\gamma$ for Euler's
+constant and $\gamma_K$ for the constant term of $\zeta_K'/\zeta_K$
+at $1$. The first two terms of Stirling's formula are
+\[
+ P_K(x)=x\log x+(\gamma-\gamma_K-1)x.
+\]
+For every distinct real zero $\beta$ of $\zeta_K$ in $(0,1)$ let
+$m_\beta$ be its multiplicity. Put
+\begin{equation}\label{eq:real}
+ R_K(x)=-\sum_{0<\beta<1}\frac{m_\beta\zeta(\beta)}{\beta}x^\beta,
+ \qquad E_K(x)=F_K(\lfloor x\rfloor)-P_K(x)-R_K(x).
+\end{equation}
+Here and below $\zeta$ is the Riemann zeta function. The sum in
+\eqref{eq:real} is finite and is zero when there are no such zeros.
+Write $\log_j x$ for the $j$-fold iterated natural logarithm.
+
+\begin{theorem}\label{thm:main}
+For every fixed $K$ as above, along positive integers,
+\[
+ \limsup_{n\to\infty}\frac{E_K(n)}{\sqrt n\log_3 n}\ge\frac{d-1}{2},
+ \qquad
+ \liminf_{n\to\infty}\frac{E_K(n)}{\sqrt n\log_3 n}\le-\frac{d-1}{2}.
+\]
+If $\zeta_K$ has no real zero in $(1/2,1)$, both conclusions hold
+for $F_K(n)-P_K(n)$ itself.
+\end{theorem}
+The constants bound the amplitudes from below. We do not know whether
+they are optimal. A real zero to the right of $1/2$ would contribute
+a positive term larger than our scale, since $\zeta(\beta)<0$ on
+$(0,1)$. All terms with $\beta\le1/2$ are $O_K(\sqrt x)$.
+
+No correction is necessary for any of the four non-rational fields
+in Lamoureux's numerical tables \cite[pp.~12--13]{lamoureux}, as
+we verify in Corollary~\ref{cor:four}. There are also infinite
+families of examples. For at least
+$20\%$ of odd positive squarefree $m$, in the lower-density sense
+of Conrey and Soundararajan \cite[Theorem~1]{cs}, the field
+$\Q(\sqrt{-2m})$ has bounds $1/2$ and $-1/2$. Indeed,
+$\zeta_K(s)=\zeta(s)L(s,\chi_{-8m})$ and their theorem excludes real
+zeros of the second factor in $[0,1]$ for this subfamily.
+Section~\ref{sec:lattice} proves the bounds $1$ and $-1$ for the two
+complex cubic fields of discriminants $-23$ and $-31$, both for the
+full factorial and for a lattice index which retains only prime
+ideals of degree one outside the ramified prime.
+
+The proof gives more information about the separation of the signs in
+one of its two cases. State the following condition on nontrivial zeros.
+\begin{equation}\label{eq:cancellation}
+ \zeta_K(\rho)=0,\quad \Im\rho\ne0,\quad \Re\rho>1/2
+      \quad\Longrightarrow\quad \zeta(\rho)=0.
+\end{equation}
+The Riemann hypothesis for $\zeta_K$ suffices for \eqref{eq:cancellation}.
+
+\begin{theorem}\label{thm:pairs}
+Assume \eqref{eq:cancellation}. For each $0<b<(d-1)/2$ and
+$0<\theta<1$ there is a sequence of integer pairs $n_+<n_-$, with
+$n_+\to\infty$, such that on each pair
+\begin{align*}
+ E_K(n_+)&> b\sqrt{n_+}\log_3 n_+,&
+ E_K(n_-)&<-b\sqrt{n_-}\log_3 n_-,
+\end{align*}
+and $n_--n_+\ll_{K,b,\theta} n_+/(\log_2 n_+)^\theta$.
+\end{theorem}
+
+\subsection*{Earlier work and the obstruction from common zeros}
+Bhargava \cite[Question~31]{bhargava} discusses Stirling analogues for
+generalized factorials. Lamoureux \cite[Theorems~1.2.4 and 2.2.6]{lamoureux}
+proved $F_K(n)=P_K(n)+o_K(n)$ and gave a truncated formula with
+terms $-\zeta(\rho)n^\rho/\rho$ and a remaining vertical integral.
+His Tables~1.1 and 1.2 suggest oscillation. His Conjecture~2.3.1
+concerns an unsmoothed Fourier integral. We average first and do not
+need or settle that conjecture. See also \cite[Theorem~5.1]{bfs} for
+the two-term formula and Diaz \cite[\S6.4.3, (15)--(17)]{diaz} for the
+Dirichlet series of the increments.
+Diaz and Normanyo \cite[Theorem~1.1]{dn} give a
+quantitative remainder estimate in a more general setting. Taking
+their local parameter to be $\N\pp$ and omitting no primes specializes
+their theorem to this factorial, with error
+$O_K(n\exp(-a_K\sqrt{\log n}))$ for some $a_K>0$.
+
+The question here is how far the error must go in \emph{each}
+direction. For the prime-ideal theorem, Landau obtained oscillations
+on the scale $\sqrt x\log_3 x$ after a real-zero correction, as
+recalled in \cite[(1.1)--(1.2)]{ks}. Passing from prime powers to factorials
+inserts a factor $\zeta(s)$ in the Mellin transform. This can erase
+the very poles that would produce oscillation. Over $\Q$ the cancellation
+is complete:
+\[
+ \sum_{m\le n}\Lambda(m)\lfloor n/m\rfloor=\log(n!),\qquad
+ \zeta(s)\left(-\frac{\zeta'}{\zeta}(s)\right)=-\zeta'(s).
+\]
+Here $\Lambda$ is the von Mangoldt function. Consequently a lower
+bound for the prime-ideal error alone does not transfer to factorials.
+
+For $d>1$ we measure what survives by summing $\zeta(\rho)$ over
+zeros of $\zeta_K$ with $0<\Im\rho\le T$, counted with multiplicity.
+Our contour calculation follows the discrete
+moment method of Li \cite[\S6]{li} and uses Gonek's estimate
+\cite{gonek,steuding}. The arithmetic identity behind the proof is
+particularly simple. With $X=T/(2\pi)$, the moment equals
+\[
+ d\log(\lfloor X\rfloor!)+\lfloor X\rfloor\log\Delta
+       - F_K(\lfloor X\rfloor)+O_{K,\eps}(T^{1/2+\eps}).
+\]
+The factorial on the right removes one copy of $X\log X$. Both
+arithmetic terms involving factorials are real, so the same identity
+controls the imaginary part before any asymptotic estimate is used.
+We convert the surviving coefficient $d-1$ into two opposite signs
+by averaging at two nearby points and translating both by a single
+simultaneous approximation. We use neither simplicity nor linear
+independence of the zeros. No holomorphy assertion about
+$\zeta_K/\zeta$ is needed for the general theorem.
+
+The earlier preprint \cite{prior} treats two cubic lattice indices.
+The accompanying \href{https://github.com/sugish/cubic-lattice-oscillations/blob/5d6b35f3547364d2855a13f9716dad0f672fc952/factorial-oscillation-rate.md}{notes}
+give their square-root correction and a
+\href{https://github.com/sugish/cubic-lattice-oscillations/blob/5d6b35f3547364d2855a13f9716dad0f672fc952/main-theorem.en.md\#ordered-excursions-for-the-factorial-lattice}{gap bound}
+at discriminant $-23$ under the corresponding Artin GRH. Here we work
+with $\zeta_K$ in every degree, extend the gap estimate under
+\eqref{eq:cancellation}, and express the leading lattice correction
+in terms of Frobenius cycles. Its order is $n^{1/\ell}$ with $\ell$
+the least prime divisor of the degree of the normal closure.
+
+\paragraph{Methodology and data availability.}
+The author considered proof strategies and selected the approach in
+the earlier two-field study \cite{prior} and asked whether opposite
+excursions could occur in the same short interval. OpenAI Codex assisted with
+the mathematical arguments, literature searches, programming and
+drafting throughout that study and this paper. In particular, Codex
+proposed and developed the extension to general number fields, the
+general gap estimate and the correction in Proposition~\ref{prop:index}.
+It checked derivations in separate runs and drafted
+or revised all sections, including the references. The proofs use no
+zero tables or numerical tests. Section~\ref{sec:finite} identifies
+the code and inputs for the illustrative computations.
+
+
+\section{The factorial and the zero moment}\label{sec:moment}
+Write $H_K=-\zeta_K'/\zeta_K$, and for $\Re s>1$ set
+\[
+ H_K(s)=\sum_{m\ge1}\frac{\Lambda_K(m)}{m^s},\quad
+ \Lambda_K(m)=\sum_{(\N\pp)^j=m}\log\N\pp,\qquad
+ B_K(m)=\sum_{a\mid m}\Lambda_K(a).
+\]
+All prime-ideal powers here have $j\ge1$. The local degrees above
+each rational prime sum to at most $d$, so
+$0\le\Lambda_K(m)\le d\Lambda(m)$ and $0\le B_K(m)\le d\log m$.
+Interchanging the sums gives
+\begin{equation}\label{eq:increments}
+ F_K(\lfloor x\rfloor)=\sum_{m\le x}\Lambda_K(m)\lfloor x/m\rfloor
+   =\sum_{m\le x}B_K(m),\qquad
+ \sum_{m\ge1}\frac{B_K(m)}{m^s}=\zeta(s)H_K(s).
+\end{equation}
+In particular, the Mellin transform of the step function is
+$\zeta(s)H_K(s)/s$. Its principal part at $1$ is
+\[
+ \frac{1}{(s-1)^2}+\frac{\gamma-\gamma_K-1}{s-1},
+\]
+the Mellin transform of $P_K(x)$ on $[1,\infty)$.
+
+\begin{proposition}\label{prop:moment}
+Let $\rho$ run over distinct nontrivial zeros of $\zeta_K$, with
+multiplicity $m_\rho$. For $T\ge 2\pi$, $X=T/(2\pi)$ and any $\eps>0$,
+\begin{equation}\label{eq:moment}
+ M_K(T):=\sum_{0<\Im\rho\le T}m_\rho\zeta(\rho)
+ =\sum_{m\le X}\big(d\log m+\log\Delta-B_K(m)\big)
+       +O_{K,\eps}(T^{1/2+\eps}).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:parts}
+ \Re M_K(T)=\frac{d-1}{2\pi}T\log T+O_K(T),\qquad
+ \Im M_K(T)\ll_{K,\eps}T^{1/2+\eps}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We specify the contour in some detail, as the sign of the
+$B_K$ term matters. With signature $(r_1,r_2)$ put
+\[
+ A_K=\frac{\sqrt\Delta}{2^{r_2}\pi^{d/2}},\qquad
+ \xi_K(s)=s(s-1)A_K^s\Gamma(s/2)^{r_1}\Gamma(s)^{r_2}\zeta_K(s).
+\]
+This entire function has order one and satisfies
+$\xi_K(s)=\xi_K(1-s)$, up to the harmless choice of a constant in
+its definition \cite[\S2.1]{zaman}. Taking real parts in its
+Hadamard logarithmic derivative at $2+it$ and using Stirling's
+formula gives
+\begin{equation}\label{eq:local}
+ \sum_{\rho}\frac{m_\rho}{1+(t-\Im\rho)^2}\ll_K\log(2+|t|).
+\end{equation}
+Indeed $\Re(2+it-\rho)^{-1}$ is comparable to the summand without
+$m_\rho$, the constant terms have absolutely summable real parts,
+and $H_K(2+it)=O_K(1)$. Thus some $U\in[T,T+1]$ is at distance
+$\gg_K1/\log(2T)$ from all ordinates. Subtracting the Hadamard
+expansions at $\sigma+iU$ and $2+iU$ gives
+\begin{equation}\label{eq:good}
+ H_K(\sigma+iU)\ll_K \log^2(2T)\qquad(-1/4\le\sigma\le2).
+\end{equation}
+For ordinates farther than one from $U$ use \eqref{eq:local} on
+the differences. For the others use their separation from $U$ and
+their number $O_K(\log(2T))$.
+
+It suffices to take $0<\eps<1/2$. Set $\delta=\eps/4$,
+$a=1+\delta$ and fix $t_0\in[1,2]$ avoiding zero ordinates. Integrate
+$\zeta(s)\zeta_K'(s)/\zeta_K(s)$ counterclockwise on the rectangle
+with real parts $1-a,a$ and heights $t_0,U$, dividing by $2\pi i$.
+The residues sum to $M_K(U)+O_K(1)$, including zero contribution
+from any common zero. The bottom edge is bounded. On the right
+edge the coefficients are $-B_K(m)$, with $B_K(1)=0$.
+The integral is $O_{K,\delta}(1)$ by convergence of
+$\sum_{m\ge2}B_K(m)m^{-a}/\log m$. On the top edge use
+\eqref{eq:good} and
+$|\zeta(\sigma+iU)|\ll_\delta U^{1/2+2\delta}$ for
+$1-a\le\sigma\le a$, by the functional equation and convexity
+\cite[Ch.~5]{ik}.
+
+On $s=1-a+it$, differentiation of the functional equation gives
+\[
+ \frac{\zeta_K'}{\zeta_K}(s)=H_K(1-s)-W(t)+O_K(t^{-1}),
+ \qquad W(t)=d\log(t/(2\pi))+\log\Delta .
+\]
+Indeed $W(t)=2\log A_K+r_1\log(t/2)+2r_2\log t$.
+Write $\zeta(s)=\chi(s)\zeta(1-s)$. Reversing the downward
+orientation, the left edge contributes
+\begin{equation}\label{eq:left}
+ \frac{1}{2\pi}\int_{t_0}^U\chi(1-a+it)
+ \big\{W(t)\zeta(a-it)-(\zeta H_K)(a-it)\big\}\,dt
+ +O_{K,\delta}(U^{a-1/2}),
+\end{equation}
+since $|\chi(1-a+it)|\ll_\delta t^{a-1/2}$.
+
+For real $b(m)\ll_\nu m^\nu$ for every $\nu>0$, Gonek's
+stationary-phase estimate \cite[Lemma~5]{gonek} in the form of
+\cite[\S3, after (18)]{steuding} gives
+\begin{equation}\label{eq:gonek}
+ \frac{1}{2\pi}\int_{t_0}^V\chi(1-a+it)
+       \sum_{m\ge1}b(m)m^{-a+it}\,dt
+   =\sum_{m\le V/(2\pi)}b(m)+O_{b,\delta}(V^{a-1/2+\delta}).
+\end{equation}
+To see the phase, conjugate the integral and set $w=a+it$. Then
+$\chi(1-w)=(2\pi)^{-w}\Gamma(w)
+(e^{\pi iw/2}+e^{-\pi iw/2})$. The second exponential gives
+$e^{-2\pi i m}=1$ and the first contributes $O_{b,\delta}(1)$.
+The bounded change of the lower limit is harmless.
+Apply \eqref{eq:gonek} with $b=B_K$ and $b=1$. For the latter
+integrate by parts against $W$, whose derivative is $d/t$.
+Each jump now has weight $W(2\pi m)=d\log m+\log\Delta$, and
+the error is $O_{K,\delta}(U^{1/2+2\delta}\log(2U))$.
+Replacing $U$ by $T$ changes the finite sum by $O_K(\log(2T))$.
+By \eqref{eq:local} and convexity the zeros crossed cost
+$O_{K,\delta}(T^{1/2+2\delta}\log(2T))$. This proves
+\eqref{eq:moment}, including the stated bound on its imaginary part.
+
+Finally, by \eqref{eq:increments} and \cite[Theorem~1.2.4]{lamoureux},
+\[
+ \sum_{m\le X} B_K(m)=F_K(\lfloor X\rfloor)=X\log X+O_K(X).
+\]
+Stirling's formula for $\lfloor X\rfloor!$ now gives \eqref{eq:parts}.
+\end{proof}
+
+\section{The alternative of a nonreal pole}\label{sec:pole}
+By \eqref{eq:increments}, for $\Re s>1$ we have
+\begin{equation}\label{eq:mellin}
+ \int_1^\infty E_K(x)x^{-s-1}\,dx
+ = \frac{\zeta(s)H_K(s)}s-\frac1{(s-1)^2}
+   -\frac{\gamma-\gamma_K-1}{s-1}
+   -\sum_\beta\frac{r_\beta}{s-\beta}
+ =:\mathcal E(s),
+\end{equation}
+where $r_\rho=-m_\rho\zeta(\rho)/\rho$ and $\beta$ ranges over
+the real zeros in \eqref{eq:real}. The right side is holomorphic
+on the positive real axis. At any nonreal zero $\rho$ of $\zeta_K$
+in the open strip, it has at most a simple pole, with residue
+$r_\rho$. A single zero of $\zeta$ there cancels this pole even if
+$m_\rho>1$.
+
+Suppose \eqref{eq:cancellation} fails at $\rho=\sigma_0+i\tau$.
+We give the Landau argument to keep track of both signs.
+If for some sign $\nu\in\{1,-1\}$ and some $0<C<|r_\rho|$ one had
+$\nu E_K(x)\le Cx^{\sigma_0}$ for all $x\ge x_0\ge1$, then
+\[
+ J(s)=\int_{x_0}^\infty(Cx^{\sigma_0}-\nu E_K(x))x^{-s-1}\,dx
+\]
+would equal $C/(s-\sigma_0)-\nu\mathcal E(s)$ up to an entire
+function. The integral converges absolutely for $\Re s>\sigma_0$.
+Indeed, an abscissa of convergence larger than $\sigma_0$ would be
+a regular real point of the continuation. Expanding at a real point
+just to its right in powers of a leftward displacement gives
+nonnegative coefficients by differentiation under the integral.
+Monotone convergence would then give convergence past the abscissa.
+It follows that $|J(\sigma+i\tau)|\le J(\sigma)$ for
+$\sigma>\sigma_0$. Multiplication by $\sigma-\sigma_0$ and passage
+to the limit from the right give $|r_\rho|\le C$, a contradiction.
+
+Thus each sign occurs with size at least $Cx^{\sigma_0}$ at
+arbitrarily large real $x$. Independently of the pole assumption,
+for $x\ge1$ and $n=\lfloor x\rfloor$,
+\begin{equation}\label{eq:floor}
+ E_K(x)-E_K(n)=O_K(\log(2x)),
+\end{equation}
+because the step function is unchanged and the derivatives of
+$P_K$ and $R_K$ are $O_K(\log(2x))$. This proves
+Theorem~\ref{thm:main} in this case. It says nothing about the
+distance between opposite signs.
+
+For the rest of the analytic argument assume \eqref{eq:cancellation}.
+Reflection and conjugation give the same cancellation for nonreal
+zeros to the left of the critical line. Thus all nonreal summands
+off that line in \eqref{eq:moment} vanish individually.
+
+
+\section{Two signs from the same translation}\label{sec:oscillation}
+Let $k$ be a nonnegative even smooth function of mass one supported
+in $[-1/2,1/2]$. Put $\widehat k(u)=\int_{\R}k(v)e^{iuv}\,dv$,
+$A(y)=e^{-y/2}E_K(e^y)$, and
+\[
+ Z_T(y)=2\Re\sum_{\gamma'>0}r_\rho\widehat k(\gamma'/T)e^{i\gamma' y},
+ \qquad \rho=1/2+i\gamma'.
+\]
+The sum runs over distinct positive ordinates on the line, with
+multiplicity already included in $r_\rho$.
+
+\begin{lemma}\label{lem:smooth}
+Under \eqref{eq:cancellation}, for $T,y\ge2$,
+\[
+ \int_{\R}k(v)A(y+v/T)\,dv=Z_T(y)
+ +O_{K,k}\big((1+y)e^{-y/2}+e^{-3y/4}T^{3/4}\log(2T)\big).
+\]
+\end{lemma}
+\begin{proof}
+For the step function alone, Perron inversion on $\Re s=2$ after
+averaging has integrand
+\[
+ \frac{\zeta(s)H_K(s)}s e^{(s-1/2)y}K_T(s),
+ \qquad K_T(s)=\int_{\R}k(v)e^{(s-1/2)v/T}\,dv .
+\]
+Indeed one may invert each smoothed step and sum by absolute
+convergence using \eqref{eq:increments}. Jump values have measure
+zero. On $-1/4\le\Re s\le2$, integration by parts gives
+$K_T(s)\ll_{k,M}(1+|\Im s|/T)^{-M}$ for every $M>0$.
+Shift to $\Re s=-1/4$ along the heights $\pm U$ of \eqref{eq:good},
+letting $U\to\infty$ for fixed $y,T$. The horizontal integrals vanish
+by the displayed decay and polynomial growth of $\zeta$.
+
+The double pole at $1$ gives
+$e^{y/2}\{(y+\gamma-\gamma_K-1)K_T(1)+K_T'(1)\}$.
+This is exactly the average of $e^{-u/2}P_K(e^u)$ with $u=y+v/T$.
+The real zeros contribute the corresponding average for $R_K$,
+including any central zero. Both contributions cancel by
+\eqref{eq:real}. The pole at zero has order at most two and costs
+$O_{K,k}((1+y)e^{-y/2})$. The remaining residues give $Z_T(y)$ by
+\eqref{eq:cancellation}, with absolute convergence for fixed $T$ by
+\eqref{eq:local} and convexity. On the new line the two functional
+equations and absolute convergence at real part $5/4$ give
+$H_K(s)\ll_K\log(2+|\Im s|)$ and
+$|\zeta(s)|\ll (1+|\Im s|)^{3/4}$. Integration with the factor
+$K_T(s)/s$ proves the error estimate.
+\end{proof}
+
+\begin{lemma}\label{lem:sign}
+Assume \eqref{eq:cancellation}. For $\sigma\in\{-1,1\}$,
+\[
+ Z_T(\sigma/T)=-\sigma\,\frac{d-1}{2}\log T+O_{K,k}(1).
+\]
+\end{lemma}
+\begin{proof}
+Write $U(t)=\sum_{0<\gamma'\le t}m_\rho\zeta(\rho)$. By the
+cancellation on both sides of the line, $U(t)=M_K(t)$. Set
+$C=(d-1)/(2\pi)$. Proposition~\ref{prop:moment} gives
+$\Re U(t)=Ct\log t+O_K(t)$ and $\Im U(t)\ll_K t^{3/4}$ for $t\ge2$.
+Here the constants can be enlarged on $[2,2\pi]$.
+We may replace $-1/\rho$ by $i/\gamma'$ at total cost $O_{K,k}(1)$
+by \eqref{eq:local}, since the difference is $O(1/(\gamma')^2)$
+and convexity gives $|\zeta(\rho)|\ll(1+\gamma')^{3/8}$.
+
+The real and imaginary parts of $U$ now enter with different weights.
+Writing $g(u)=\widehat k(u)\sin(u)/u$ with $g(0)=1$, the sum becomes
+\[
+ -\frac{2\sigma}{T}\int_0^\infty g(t/T)\,d\Re U(t)
+ -2\int_0^\infty\frac{\widehat k(t/T)\cos(t/T)}{t}\,d\Im U(t)
+ +O_{K,k}(1).
+\]
+In the second integral the derivative of the weight is $O_k(t^{-2})$
+uniformly in $T$. Integrating by parts starting below the first positive
+ordinate thus gives $O_{K,k}(1)$. In the first integral the $O_K(t)$
+remainder for $t\ge2$ costs $O_{K,k}(1)$ since
+$\int_0^\infty u|g'(u)|\,du<\infty$. The bounded initial range also
+costs $O_{K,k}(1)$. The derivative of $Ct\log t$ gives
+\[
+ -2\sigma C\log T\int_0^\infty g(u)\,du+O_{K,k}(1),
+\]
+since $g(u)\log u$ is integrable. Apply Plancherel to $k$ and
+the indicator of $[-1,1]$, whose transform is $2\sin u/u$. The integral
+is $\frac{\pi}{2}\int_{-1}^1k(v)\,dv=\pi/2$. This proves the sign
+and the coefficient for either shift.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and \ref{thm:pairs}
+under \eqref{eq:cancellation}]
+Put $c=(d-1)/2$. Fix $0<b<c$ and $0<\theta<1$, then choose
+\[
+ 0<\eta<\min\{1/2,\ c/b-1,\ 1/\theta-1\}.
+\]
+Let $T$ tend to infinity, $R=T^{1+\eta}$, $H=\lceil T^2\rceil$.
+There are $l\ll_K R\log(2R)$ distinct positive ordinates up to $R$.
+Divide the $l$-dimensional unit cube into $H^l$ equal boxes.
+Among the $H^l+1$ vectors of fractional parts of
+$j(T\gamma'/(2\pi))_{0<\gamma'\le R}$, $0\le j\le H^l$, two
+lie in the same box. Taking their difference gives
+\[
+ Y=Tj_0,\qquad 1\le j_0\le H^l,\qquad
+ \max_{0<\gamma'\le R}|e^{i\gamma'Y}-1|\le2\pi/H .
+\]
+This single $Y$ works for both shifts. With $a_0=3/8$, convexity and
+\eqref{eq:local} bound the error below $R$ by
+$O_K(H^{-1}R^{a_0}\log(2R))$ and the tail at either phase by
+$O_{K,k,M}(T^M R^{a_0-M}\log(2R))$. Choose
+$M>(1+\eta)a_0/\eta$. Both bounds tend to zero.
+
+Since $Y\ge T$, Lemmas~\ref{lem:smooth} and \ref{lem:sign}
+give averages at $Y-1/T$ and $Y+1/T$ of
+$c\log T+O_{K,k}(1)$ and $-c\log T+O_{K,k}(1)$, respectively.
+Positivity and support of the same kernel give points
+\[
+ u_+\in[Y-3/(2T),Y-1/(2T)],\qquad
+ u_-\in[Y+1/(2T),Y+3/(2T)]
+\]
+with $A(u_+)\ge c\log T-O_{K,k}(1)$ and
+$A(u_-)\le-c\log T+O_{K,k}(1)$. A loss of one in these inequalities
+allows for extrema that are not attained. The integers
+$n_\pm=\lfloor e^{u_\pm}\rfloor$ tend to infinity. They are strictly
+ordered for large $T$ since the two real arguments of the floors
+are separated by $\gg e^Y/T$. Also $n_--n_+\ll n_+/T$.
+By \eqref{eq:floor},
+\[
+ \frac{\pm E_K(n_\pm)}{\sqrt{n_\pm}}
+ \ge c\log T-O_{K,k}(1),
+\]
+where the factor $\sqrt{e^{u_\pm}/n_\pm}\ge1$ only increases each
+signed main term. Finally $\log Y\le\log T+l\log H$ gives
+\[
+ \log_2 n_\pm\ll_K T^{1+\eta}(\log T)^2,\qquad
+ \log_3 n_\pm\le(1+\eta)\log T+O_K(\log_2 T).
+\]
+As $b(1+\eta)<c$ and $\theta(1+\eta)<1$, these estimates prove
+Theorem~\ref{thm:pairs}. Letting $b$ increase to $c$ proves
+Theorem~\ref{thm:main} in the remaining case.
+\end{proof}
+
+
+\section{The index of a two-generator ideal}\label{sec:lattice}
+Let $\alpha$ be an integral primitive element of $K$, and let $S$ be
+a finite set of rational primes containing all prime divisors of the
+discriminant of its minimal polynomial. For $n\ge1$ put
+\[
+ M_n=\frac{n!}{\prod_{p\in S}p^{v_p(n!)}},\quad
+ J_n=\prod_{j=0}^{n-1}(\alpha-j),\quad
+ I_n=[\OK:M_n\OK+J_n\OK],\quad D_n=\log I_n-\log M_n .
+\]
+The ordinary factorial sets a bound on local valuations. The second
+generator selects the completions in which $\alpha$ can be approximated
+by rational integers. For a prime ideal above $p$, write $f_{\pp}$ for
+its residue degree. Define
+\begin{align}
+ \delta_{K,S}&=\sum_{p\notin S}\ \sum_{\substack{\pp\mid p\\ f_{\pp}\ge2}}
+                     \frac{\log\N\pp}{\N\pp-1},\notag\\
+ c_{K,S}&=\gamma-\gamma_K-\delta_{K,S}
+ -\sum_{p\in S}\left(\sum_{\pp\mid p}\frac{\log\N\pp}{\N\pp-1}
+                         -\frac{\log p}{p-1}\right). \label{eq:center}
+\end{align}
+The first sum is absolutely convergent. Let $G$ be the Galois group
+of the normal closure acting on the $d$ embeddings of $K$. Write
+$\ell$ for the smallest prime divisor of $|G|$ and let $c_\ell(g)$
+count cycles of length $\ell$.
+
+\begin{proposition}\label{prop:index}
+Set $\kappa_K=|G|^{-1}\sum_{g\in G}\ell c_\ell(g)$. Then
+$\kappa_K$ is a positive integer and
+\begin{equation}\label{eq:transfer}
+ D_n-c_{K,S}n-R_K(n)
+ =E_K(n)-\kappa_K\zeta(1/\ell)n^{1/\ell}+o_{K,S}(n^{1/\ell}).
+\end{equation}
+In particular both theorems hold with $E_K(n)$ replaced by the
+left side of \eqref{eq:transfer}, with the same hypotheses.
+\end{proposition}
+\begin{proof}
+For $p\notin S$, the order $\Z[\alpha]$ is maximal at $p$ and $p$
+is unramified. At a degree-one prime above $p$ the completion of
+$\OK$ is $\Z_p$. For every $k\ge1$, at least $\lfloor n/p^k\rfloor$
+of the integers $0\le j<n$ are congruent to $\alpha$ modulo $\pp^k$.
+Hence $\ord_\pp J_n\ge v_p(n!)$, and the valuation of $(M_n,J_n)$
+is $v_p(n!)$. Compare the local integrality argument in
+\cite[Lemma~5.12]{km}. If $f_\pp>1$, the reduction of $\alpha$
+generates the residue field, so no factor $\alpha-j$ is in $\pp$.
+At primes over $S$ the first generator is a unit. This proves
+\[
+ \log I_n=\sum_{p\notin S}\ \sum_{\substack{\pp\mid p\\f_\pp=1}}
+                       v_p(n!)\log p.
+\]
+At a fixed integer base $a\ge2$, the sum of $\lfloor n/a^j\rfloor$
+over $j\ge1$ is $n/(a-1)+O_a(\log(2n))$. Apply this to the finitely
+many excluded factors and use $\log(n!)=n\log n-n+O(\log(2n))$.
+With $\{x\}=x-\lfloor x\rfloor$, this gives
+\begin{align*}
+ D_n-c_{K,S}n-R_K(n)-E_K(n)
+ &=\sum_{p\notin S}\ \sum_{\substack{\pp\mid p\\ f_\pp\ge2}}
+      \log\N\pp\sum_{j\ge1}\left\{\frac n{p^{jf_\pp}}\right\}
+       +O_{K,S}(\log(2n)).
+\end{align*}
+
+The residue degrees at $p\notin S$ are the cycle lengths of Frobenius.
+Every length greater than one is at least $\ell$. By Cauchy's theorem
+there is an element of order $\ell$, which has an $\ell$-cycle since
+the action is faithful. Thus $\kappa_K>0$. In fact $\ell c_\ell(g)$
+counts ordered $\ell$-tuples of distinct embeddings on which $g$ acts
+as a one-step cyclic shift. On each $G$-orbit of tuples preserved by
+the shift, each tuple admits exactly as many such $g$ as the size of
+its stabilizer. Other orbits contribute zero. By orbit-stabilizer,
+$\kappa_K$ counts the preserved orbits.
+
+The terms with $jf_\pp\ge\ell+1$ contribute
+$O_K(n^{1/(\ell+1)})$. Indeed their cumulative weight for
+$p^{jf_\pp}\le x$ is at most
+\[
+ d\sum_{h\ge\ell+1}\sum_{p\le x^{1/h}}\log p
+ \ll_K x^{1/(\ell+1)}+x^{1/(\ell+2)}\log(2x).
+\]
+Here only $h\le\log x/\log 2$ contribute. Use the bound
+$\{n/t\}\le\min(1,n/t)$ and partial summation.
+
+What remains has $f_\pp=\ell$, $j=1$. By Chebotarev
+\cite[\S1]{tz} and partial summation,
+\[
+ V(y)=\sum_{\substack{p\le y\\p\notin S}}\ell c_\ell(\mathrm{Frob}_p)\log p
+       =\kappa_K y+o_{K,S}(y).
+\]
+Put $X=n^{1/\ell}$ and $h(u)=\{u^{-\ell}\}$. Then
+\[
+ \frac1X\int_0^\infty h(t/X)\,dV(t)
+ \longrightarrow\kappa_K\int_0^\infty h(u)\,du
+ =-\kappa_K\zeta(1/\ell).
+\]
+Indeed, on $[\epsilon,B]$ one can use step functions since $h$ has
+only finitely many discontinuities there. The tails are
+$O_K(\epsilon+B^{1-\ell})$ uniformly by $V(y)\ll_K y$. The last
+identity follows on substituting $v=u^{-\ell}$ from
+$\zeta(s)=-s\int_0^\infty\{v\}v^{-s-1}\,dv$ for $0<s<1$, by
+continuation of the integral of $\lfloor v\rfloor$ from $1$ to
+infinity. This proves \eqref{eq:transfer}. The correction is
+$O_{K,S}(\sqrt n)$, so the normalized difference tends to zero.
+For the strict inequalities in Theorem~\ref{thm:pairs}, apply it
+first with a fixed $b'$ between $b$ and $(d-1)/2$.
+\end{proof}
+
+For example, a cyclic cubic field has $\ell=3$, $\kappa_K=2$.
+In a non-Galois cubic field the three transpositions in $S_3$
+give $\ell=2$, $\kappa_K=1$.
+
+\begin{corollary}\label{cor:cubic}
+For $q=23,31$, take $\alpha$ to be a root of $X^3-X-1$,
+$X^3+X+1$, respectively, and $S=\{q\}$. In both fields $R_K=0$.
+Each of $F_K(n)-P_K(n)$ and $D_n-c_{K,S}n$, divided by
+$\sqrt n\log_3 n$, has upper limit at least $1$ and lower limit
+at most $-1$, unconditionally.
+\end{corollary}
+\begin{proof}
+Both polynomials are irreducible by the rational root test and
+have squarefree discriminant $-q$, so $\OK=\Z[\alpha]$ and the
+Galois group of the normal closure is $S_3$. Write
+$L(s)=\zeta_K(s)/\zeta(s)=\sum a(m)m^{-s}$ in the half-plane of
+absolute convergence. This is the Artin function of the standard
+representation. Its completion $Q^s\Gamma(s)L(s)$, with
+$Q=\sqrt q/(2\pi)$, is entire and invariant under $s\mapsto1-s$
+\cite[Proposition~3.1]{sst}. The Euler factors give $a(1)=1$,
+$a(2)\ge-1$ and $|a(m)|\le \tau(m)\le m$ with $\tau$ the divisor
+function. The bound at $2$ follows from the possible traces at
+this unramified prime.
+
+Write $f(t)=\sum_{m\ge1}a(m)e^{-mt/Q}$. Mellin inversion and the
+functional equation give $f(1/t)=tf(t)$ by moving the contour
+across the entire completion. The gamma factor gives exponential
+decay on vertical lines, using polynomial growth of the Hecke
+$L$-function in fixed strips. Thus for real $s>0$ the completion is
+\[
+ \int_1^\infty f(t)(t^{s-1}+t^{-s})\,dt .
+\]
+For $t\ge1$, $z=e^{-t/Q}<1/3$ in either field, and
+$f(t)/z\ge1-1/3-\sum_{m\ge3}m3^{1-m}=1/12$. Hence $L(s)>0$
+for $s>0$. Since $\zeta$ has no real zeros in $(0,1)$, the
+corollary follows from Theorem~\ref{thm:main} and
+Proposition~\ref{prop:index}.
+\end{proof}
+
+\begin{corollary}[The four fields in Lamoureux's tables]\label{cor:four}
+For $K=\Q(i),\Q(\sqrt2),\Q(\sqrt{10})$ and $\Q(\sqrt[3]{2})$ the
+error $F_K(n)-P_K(n)$ satisfies the two bounds of
+Theorem~\ref{thm:main} without correction. The amplitude lower bound
+is $1/2$ in each quadratic case and $1$ in the cubic case.
+\end{corollary}
+\begin{proof}
+For the quadratic fields use $\zeta_K(s)=\zeta(s)L(s,\chi_D)$
+with fundamental discriminants $D=-4,8,40$. For $s>0$ the series
+for $L(s,\chi_{-4})$ is positive by alternation. For $D=8,40$,
+list the signs of $\chi_D(a)$ on the units $0<a<D/2$ in increasing
+order. They are respectively
+\[
+ (+,-),\qquad (+,+,-,+,-,+,-,-).
+\]
+Both lists have nonnegative partial sums and sum to zero.
+Since the characters are even, within the $k$th block of length $D$,
+$k\ge0$, each sign multiplies
+$(kD+a)^{-s}+((k+1)D-a)^{-s}$. This is strictly decreasing
+in $a$ for $0<a<D/2$. Summation by parts gives a positive sum in
+every block. This proves positivity for all real $s>0$.
+
+For $\Q(\sqrt[3]{2})$, the polynomials $X^3-2$ and $(X-1)^3-2$
+are Eisenstein at $2$ and $3$, respectively. The corresponding
+local generators are uniformizers, so the power basis is maximal
+at both primes. The discriminant is therefore $-108$. Use the
+same $L,f,Q,z$ as in the preceding proof with $q=108$. The primes
+$2,3$ are totally ramified, so both local factors of $L$ are $1$.
+Modulo $5$ the cubic has exactly one root, hence $a(5)=0$ as well.
+Thus $a(2)=\cdots=a(6)=0$. For $t\ge1$, $z<11/20$, and
+\[
+ \left|f(t)/z-1\right|\le\sum_{m\ge7}m z^{m-1}
+ =\frac{z^6(7-6z)}{(1-z)^2}<0.51 .
+\]
+The same Mellin integral proves $L(s)>0$ for real $s>0$.
+\end{proof}
+
+\clearpage
+\section{Numerical examples}\label{sec:finite}
+\paragraph{The lattice index.}
+Return to $q=23,31$ in Corollary~\ref{cor:cubic}.
+At $q$ the cubic has one double and one simple linear factor modulo
+$q$ (a triple root is impossible). The local term subtracted in
+\eqref{eq:center} is therefore $\log q/(q-1)$. Since
+$-L'(1)/L(1)=\gamma-\gamma_K$, this agrees with the normalization
+in the earlier preprint \cite{prior}. The values of $c_{K,S}$ are
+$-1.91042113365394271$ and $-1.78302610561450235$, respectively,
+to within $7\cdot10^{-18}$. The table concerns the lattice index,
+not the full factorial.
+\begin{table}[ht]
+\centering
+\caption{First negative lattice error $e(n)=D_n-c_{K,S}n$.
+The two error columns are rounded to six decimal places.}
+\label{tab:first}
+\smallskip
+\begin{tabular}{rrrr}
+\toprule
+Discriminant & First negative $N$ & $e(N-1)$ & $e(N)$\\
+\midrule
+$-23$ & 585 & $+2.404910$ & $-0.446843$\\
+$-31$ & 8,995 & $+5.072124$ & $-2.249274$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \href{https://github.com/sugish/cubic-lattice-oscillations/blob/5d6b35f3547364d2855a13f9716dad0f672fc952/REPRODUCE.md}{archived verification guide}
+gives the inputs and interval calculations. The script
+\texttt{factorial\_first\_negative.py} checks every sign through
+each $N$ using the number of roots of the defining polynomial
+modulo each unramified prime. A second calculation avoids these
+root counts. With $m_j=j/q^{v_q(j)}$ one has
+\[
+ (M_n,J_n)=\prod_{j=1}^n(m_j,J_j).
+\]
+Indeed, at every unramified degree-one prime the $j$th ideal on the
+right has valuation $v_p(j)$ by the local argument above. All other
+valuations vanish. Computing each factor's norm from the Smith
+form of its six generators over $\Z$ gives the same signs at all
+$9{,}580$ indices. The accompanying script \texttt{check\_finite.py}
+also recomputes the two centers using incomplete gamma integrals
+and interval arithmetic. Both calculations use the same local theory.
+
+\paragraph{The full factorial.}
+Table~\ref{tab:fields} returns to the question suggested by
+Lamoureux's Tables~1.1 and 1.2 \cite[pp.~12--13]{lamoureux}.
+Here every prime ideal contributes, including those of higher degree.
+The script \texttt{check\_four\_fields.py} computes $F_K(n)$ from
+the residue degrees and evaluates $1+\gamma_K-\gamma$ by
+differentiating Hurwitz zeta functions in the quadratic cases and
+the folded Mellin integral of Section~\ref{sec:lattice} in the cubic
+case. The signs agree at all 28 entries. In these samples $|F_K(n)-P_K(n)|>41$,
+and substituting the short decimal approximations listed in the
+script changes the errors by less than $0.201$.
+
+\begin{table}[ht]
+\centering
+\caption{Signs of $F_K(n)-P_K(n)$ at $n=10^5j$.
+The last column bounds both $\limsup$ and $-\liminf$ of the error
+divided by $\sqrt n\log_3 n$ from below (Corollary~\ref{cor:four}).}
+\label{tab:fields}
+\smallskip
+\begin{tabular}{lcccccccr}
+\toprule
+$K$ & $j=1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & Bound\\
+\midrule
+$\Q(i)$ & $+$ & $+$ & $+$ & $+$ & $-$ & $+$ & $-$ & $1/2$\\
+$\Q(\sqrt{2})$ & $-$ & $+$ & $-$ & $+$ & $-$ & $-$ & $+$ & $1/2$\\
+$\Q(\sqrt{10})$ & $-$ & $+$ & $-$ & $-$ & $-$ & $-$ & $+$ & $1/2$\\
+$\Q(\sqrt[3]{2})$ & $-$ & $-$ & $-$ & $+$ & $+$ & $+$ & $-$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, at $n=700{,}000$ in $\Q(i)$ the error is about
+$-41.32886$. The script \texttt{check\_gaussian.py} verifies the
+seven signs again using the functional equation of the Dirichlet
+beta function to compute the center in terms of $\Gamma(1/4)$
+and $\Gamma(3/4)$. These checks illustrate the two errors. The
+infinite sequences of excursions follow from the proofs above.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{bhargava} M. Bhargava, The factorial function and generalizations,
+\emph{Amer. Math. Monthly} \textbf{107} (2000), 783--799.
+\bibitem{bfs} J. Byszewski, M. Fr\k{a}czyk and A. Szumowicz,
+Simultaneous $p$-orderings and minimizing volumes in number fields,
+\emph{J. Number Theory} \textbf{173} (2017), 478--511.
+\href{https://arxiv.org/abs/1506.02696v3}{arXiv:1506.02696v3}.
+\bibitem{cs} J. B. Conrey and K. Soundararajan,
+Real zeros of quadratic Dirichlet $L$-functions,
+\emph{Invent. Math.} \textbf{150} (2002), 1--44.
+\bibitem{diaz} B. Diaz, Bhargava Gamma functions for determinant-admissible sets,
+2026. \href{https://arxiv.org/abs/2607.26321v1}{arXiv:2607.26321v1}.
+\bibitem{dn} B. Diaz and P. Normanyo, Dirichlet series and Stirling-type
+asymptotics for generalized Legendre factorials, 2026.
+\href{https://arxiv.org/abs/2603.13720v2}{arXiv:2603.13720v2}.
+\bibitem{gonek} S. M. Gonek, Mean values of the Riemann zeta-function
+and its derivatives, \emph{Invent. Math.} \textbf{75} (1984), 123--141.
+\bibitem{ik} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications 53, American Mathematical Society, 2004.
+\bibitem{ks} J. Kaczorowski and W. Sta\'s, On the number of sign changes
+in the remainder-term of the prime-ideal theorem,
+\emph{Colloq. Math.} \textbf{56} (1988), 185--197.
+\bibitem{km} D. Kalinov and A. Mandelshtam, Sums of binomial coefficients
+evaluated at $\alpha\in\overline{\Q}$, and applications,
+\emph{J. Algebra} \textbf{587} (2021), 171--214.
+\href{https://arxiv.org/abs/2010.14494v3}{arXiv:2010.14494v3}.
+\bibitem{lamoureux} M. Lamoureux, \emph{Stirling's Formula in Number
+Fields}, Ph.D. thesis, University of Connecticut, 2014.
+\href{https://digitalcommons.lib.uconn.edu/dissertations/412/}{UConn Dissertations 412}.
+\bibitem{li} J. Li, Large values of Dirichlet $L$-functions at zeros
+of a class of $L$-functions, \emph{Canad. J. Math.} \textbf{73}
+(2021), 1459--1505.
+\bibitem{sst} A. Shankar, A. S\"odergren and N. Templier,
+Central values of zeta functions of non-Galois cubic fields,
+\emph{Invent. Math.} \textbf{243} (2026), 33--116.
+\bibitem{steuding} J. Steuding and A. I. Suriajaya, Value-distribution
+of the Riemann zeta-function along its Julia lines, \emph{Comput. Methods
+Funct. Theory} \textbf{20} (2020), 389--401.
+\bibitem{prior} H. Sugishita, Two-sided oscillations of factorial lattice
+indices in two complex cubic fields, preprint, 1 December 2026.
+\href{https://doi.org/10.5281/zenodo.24746133}{doi:10.5281/zenodo.24746133}.
+\bibitem{tz} J. Thorner and A. Zaman, A unified and improved Chebotarev
+density theorem, \emph{Algebra Number Theory} \textbf{13} (2019), 1039--1068.
+\bibitem{zaman} A. Zaman, Bounding the least prime ideal in the
+Chebotarev density theorem, \emph{Funct. Approx. Comment. Math.}
+\textbf{57} (2017), 115--142.
+\href{https://arxiv.org/abs/1508.00287v3}{arXiv:1508.00287v3}.
+\end{thebibliography}
+\end{document}
