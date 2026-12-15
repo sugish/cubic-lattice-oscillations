@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Please cite the following preprint when using this work."
-title: "Oscillations of factorial lattices in two cubic fields"
+message: "For the general theorem use the 15 December preprint. For the earlier two-field paper use DOI 10.5281/zenodo.24746133."
+title: "Two-sided oscillations of number field factorials"
 authors:
   - family-names: Sugishita
     given-names: Hiroki
@@ -10,10 +10,19 @@ preferred-citation:
   authors:
     - family-names: Sugishita
       given-names: Hiroki
-  title: "Two-sided oscillations of factorial lattice indices in two complex cubic fields"
+  title: "Two-sided oscillations in Stirling's formula for number field factorials"
   year: 2026
-  date-published: "2026-12-01"
-  publisher:
-    name: Zenodo
-  doi: "10.5281/zenodo.24746133"
-  url: "https://doi.org/10.5281/zenodo.24746133"
+  date-published: "2026-12-15"
+  url: "https://github.com/sugish/cubic-lattice-oscillations/blob/dc7e3b3ecba8d409d6a85cd836f0718eec6c8f79/paper/number-fields/manuscript.pdf"
+references:
+  - type: generic
+    authors:
+      - family-names: Sugishita
+        given-names: Hiroki
+    title: "Two-sided oscillations of factorial lattice indices in two complex cubic fields"
+    year: 2026
+    date-published: "2026-12-01"
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.24746133"
+    url: "https://doi.org/10.5281/zenodo.24746133"

@@ -1,6 +1,14 @@
-# Oscillations of factorial lattices in two cubic fields
+# Two-sided oscillations of number field factorials
 
-Hiroki Sugishita, *Two-sided oscillations of factorial lattice indices in two complex cubic fields* (December 1, 2026). Theorem 1.1 gives the unconditional two-sided bound. [Read the paper (PDF, Theorem 1.1 on p. 1)](paper/factorial-oscillations.pdf) · [Zenodo DOI 10.5281/zenodo.24746133](https://doi.org/10.5281/zenodo.24746133) · [LaTeX sources](paper/) · [日本語](README.ja.md)
+**How far above and below Stirling's approximation must a number field factorial go?** For any fixed number field of degree $d>1$, subtract the real-zero terms in (1.1) from the error in the logarithmic norm. On the scale $\sqrt n\log\log\log n$, the limsup is at least $(d-1)/2$ and the liminf is at most $-(d-1)/2$. No zero hypothesis is needed for the corrected result. In the six examples on page 9 no subtraction is needed.
+
+Hiroki Sugishita, *Two-sided oscillations in Stirling's formula for number field factorials*, 15 December 2026. [General preprint (PDF)](paper/number-fields/manuscript.pdf) · [Source](paper/number-fields/manuscript.tex) · [Proof checks](paper/number-fields/audit/ANALYTIC-REVIEW.md) · [Numerical checks](paper/number-fields/audit/REPRODUCE.md)
+
+Theorem 1.2 gives ordered pairs of nearby opposite excursions under the additional zero condition (1.2). Proposition 5.1 transfers the bounds to a lattice that selects degree-one prime ideals and determines the leading correction. [Guide to the results](paper/number-fields/)
+
+## The original two cubic fields
+
+The [1 December two-field preprint](paper/factorial-oscillations.pdf) has [Zenodo DOI 10.5281/zenodo.24746133](https://doi.org/10.5281/zenodo.24746133). Use the [15 December permalink](https://github.com/sugish/cubic-lattice-oscillations/blob/dc7e3b3ecba8d409d6a85cd836f0718eec6c8f79/paper/number-fields/manuscript.pdf) for the general results.
 
 When does the logarithmic index of a factorial lattice first fall below its main term? In these two cubic fields the error stays positive up to the integer just before each crossing.
 
@@ -17,6 +25,7 @@ A second theorem studies a lattice built from least common multiples. With dampi
 
 | Result | Proof or computation | Version to cite |
 |---|---|---|
+| General number fields, corrected factorial error and degree-one lattice | [Paper and checks](paper/number-fields/) | [15 December preprint, Theorems 1.1–1.2 and Proposition 5.1](https://github.com/sugish/cubic-lattice-oscillations/blob/dc7e3b3ecba8d409d6a85cd836f0718eec6c8f79/paper/number-fields/manuscript.pdf) |
 | Factorial lattice, both signs infinitely often | [Paper](paper/factorial-oscillations.pdf) · [Web proof](main-theorem.en.md) | [December 1 manuscript, Theorem 1.1](https://github.com/sugish/cubic-lattice-oscillations/blob/5cc37db1061ab7b58b48252406f54478c6d8aff5/paper/factorial-oscillations.pdf) |
 | Least-common-multiple lattice, change of sign behavior under damping | [Weight theorem and proof](weights.en.md#unconditional-sign-and-oscillation) | [v0.1, weight theorem](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/weights.en.md) |
 | First negative factorial indices, 585 and 8,995 | [Finite interval check and centering inputs](REPRODUCE.md#first-negative-centered-factorial-indices) | [c83a13a, verification](https://github.com/sugish/cubic-lattice-oscillations/blob/c83a13a23862af61a1a5861ed862218125be4c0b/REPRODUCE.md#first-negative-centered-factorial-indices) |
@@ -25,6 +34,8 @@ A second theorem studies a lattice built from least common multiples. With dampi
 [Research contribution](#research-contribution) · [Reproduce the calculations](REPRODUCE.md) · [Questions for independent review](#questions-for-independent-review)
 
 ## Research contribution
+
+The floor weight in the factorial can cancel poles that drive prime-ideal oscillations. Over the rationals the cancellation is complete. In higher degree a discrete first moment at Dedekind zeta zeros recovers the original factorial sum with a minus sign, leaving the coefficient $d-1$. The general preprint uses this identity to quantify both signs. Corollary 5.3 gives infinite oscillation for all four fields in [Lamoureux's Tables 1.1–1.2](https://digitalcommons.lib.uconn.edu/dissertations/412/).
 
 Lamoureux connected the asymptotics of number-field factorials to zeros of the Dedekind zeta function. Diaz and Normanyo obtained explicit main terms for a class of ideal-valued factorials. On the prime-counting side, Kisilevsky and Rubinstein bounded the magnitude of discrepancies for Chebotarev sets, and Ng computed conditional prime-race densities for these very two cubic fields. [Lamoureux](https://digitalcommons.lib.uconn.edu/dissertations/412/) · [Diaz–Normanyo](https://arxiv.org/abs/2603.13720) · [Kisilevsky–Rubinstein, Theorem 1](https://arxiv.org/abs/1112.4945) · [Ng, §5.4.4](https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf#page=105)
 
@@ -65,6 +76,8 @@ Assuming GRH for the individual Artin $L$-function, the set where $S_h(n)>0$ has
 
 ## Reproduce the finite checks
 
+For the general preprint, [three standalone scripts](paper/number-fields/audit/REPRODUCE.md) check the two tables in Section 6. The Smith-form calculation checks 9,580 lattice indices without counting polynomial roots. The full factorial calculation checks 28 signs in four fields. Both tables and a separate Gaussian check run with `python -B verify.py --extended` after installing `python-flint==0.9.0`.
+
 From the repository root, with Python 3 and its standard library:
 
 ~~~sh
@@ -79,6 +92,8 @@ The derivation of the factorial index at −23 and the initial theta-lift experi
 
 ## Questions for independent review
 
+For the [general preprint](paper/number-fields/manuscript.pdf), does the contour identity (2.2) retain the stated bound for the imaginary part in the presence of common zeros, and does the single translation in Section 4 give both strict inequalities for the same pair of integers? [Reconstruction of the proof](paper/number-fields/audit/ANALYTIC-REVIEW.md)
+
 Two notes from this project reconstruct the analytic steps from their inputs. The first derives the real main terms and the power saving in the imaginary parts of the mixed moments. The second traces the signs from a nonnegative smoothing kernel to individual integers, including the order of limits for fixed $h>0$. Both identify where they use existing analytic results. [Mixed-moment check](review-mixed-moment.md) · [Passage to integers](review-unsmoothing.md)
 
 External expert review is open. References to earlier proofs of these bounds would help establish priority. We particularly welcome checks of these three steps.
@@ -88,3 +103,5 @@ External expert review is open. References to earlier proofs of these bounds wou
 3. The uniform tail estimate when zero phases are approximated simultaneously, and the step from the smoothed sum back to integer indices. [Oscillation argument](factorial-oscillation-rate.md)
 
 Please include the equation or command and the release tag or commit when reporting a discrepancy. [Open a review issue](https://github.com/sugish/cubic-lattice-oscillations/issues/new)
+
+[Japanese summary](README.ja.md)

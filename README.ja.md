@@ -1,4 +1,12 @@
-# 二つの三次体で階乗格子の指数はどこまで振れるか
+# 数体の階乗はスターリング近似の上下にどこまで振れるか
+
+**2026年12月15日・一般数体版**　次数 $d>1$ の任意の固定数体で、階乗イデアルの対数ノルムと近似式の差から、実零点の寄与を式 (1.1) のとおり差し引きます。これを $\sqrt n\log\log\log n$ で割った値の上極限は $(d-1)/2$ 以上、下極限は $-(d-1)/2$ 以下です。この評価は無条件で、元の三次体2個とLamoureuxの数表の4体では実零点の補正も不要です。
+
+定理1.2で正の振れに続いて近くに負の振れが生じることを示す際は、追加の零点条件 (1.2) を使います。命題5.1では、剰余次数1の素イデアルを選ぶ格子と全階乗とのずれをガロア群から求めます。[一般数体版PDF](paper/number-fields/manuscript.pdf)・[解析の検算](paper/number-fields/audit/ANALYTIC-REVIEW.md)・[表の再現方法](paper/number-fields/audit/REPRODUCE.md)
+
+## 旧稿の二つの三次体
+
+[Zenodo DOI 10.5281/zenodo.24746133](https://doi.org/10.5281/zenodo.24746133) は12月1日の2体版を指します。一般数体の結果を引用する場合は[12月15日版の固定リンク](https://github.com/sugish/cubic-lattice-oscillations/blob/dc7e3b3ecba8d409d6a85cd836f0718eec6c8f79/paper/number-fields/manuscript.pdf)をお使いください。
 
 Hiroki Sugishitaによる英語原稿 *Two-sided oscillations of factorial lattice indices in two complex cubic fields*（2026年12月1日）では、格子指数の局所計算から整数列の無限振動までを一つの証明にまとめています。[英文論文PDF（定理1.1は1ページ目）](paper/factorial-oscillations.pdf)・[LaTeX原稿一式](paper/)
 

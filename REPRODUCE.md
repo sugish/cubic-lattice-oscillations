@@ -1,5 +1,17 @@
 # Reproducing the finite checks
 
+## General number fields, 15 December 2026
+
+The [general preprint](paper/number-fields/manuscript.pdf) has two tables in Section 6. [Run the three scripts individually](paper/number-fields/audit/REPRODUCE.md) or use the extended command below from the repository root. This also runs the original checks.
+
+~~~sh
+uv run --no-project --python 3.13.15 --with python-flint==0.9.0 python -B verify.py --extended
+~~~
+
+Table 1 recomputes the centers and all 9,580 lattice errors by Smith forms. Table 2 uses the full factorial to reproduce 28 signs from Lamoureux's tables. The independent Gaussian center calculation checks seven of those same signs. The expected final line is `Passed the extended finite checks.` The [analytic review](paper/number-fields/audit/ANALYTIC-REVIEW.md) covers the infinite sequences separately. To rebuild the general paper, run `tectonic paper/number-fields/manuscript.tex`.
+
+## Two cubic fields, 1 December 2026
+
 Run these commands in the root of the clone. The Python commands use assertions, so run them with optimization disabled. The [factorial lattice paper](paper/factorial-oscillations.pdf) proves Theorem 1.1 and lists the finite checks in Section 6. To rebuild it with Tectonic, run `tectonic paper/factorial-oscillations.tex` from the root, keeping both LaTeX source files in the same directory. [Japanese proof](factorial-oscillation-rate.md).
 
 ## Exact lattice computations
