@@ -1,0 +1,153 @@
+\section{Recovering a coefficient from two heights}\label{sec:twist}
+
+The factor $k^s$ has two effects on the contour for the untwisted
+moment \cite[Proposition~2.1]{factorials}. On the right it selects the
+coefficient at $k$. On the left it moves the stationary points from
+$2\pi n$ to $2\pi kn$. Comparing heights $H$ and $H/k$ aligns the
+two sums on the left, so we can subtract them before estimating either
+sum asymptotically.
+
+\begin{proposition}\label{prop:twist}
+For any number field $K$, each fixed integer $k\ge 1$ and every
+$\varepsilon>0$, as $H\to\infty$,
+\begin{equation}\label{eq:twist}
+ \frac{2\pi}{H}\bigl(kM_{K,1}(H/k)-M_{K,k}(H)\bigr)
+ =B_K(k)-d\log k+O_{K,k,\varepsilon}(H^{-1/2+\varepsilon}).
+\end{equation}
+The error bounds the modulus of the complex difference.
+\end{proposition}
+
+For $K=\mathbb Q$ both moments vanish term by term, and
+$B_{\mathbb Q}(k)=\sum_{n\mid k}\Lambda(n)=\log k$, as required.
+
+\begin{proof}
+We first show that, for fixed $k$ and all sufficiently large real $T$,
+\begin{equation}\label{eq:twist-full}
+\begin{aligned}
+ M_{K,k}(T)
+ &= -\frac{T}{2\pi}B_K(k)
+    + k\sum_{n\le T/(2\pi k)}
+      \bigl(d\log(kn)+\log\Delta_K-B_K(n)\bigr)\\
+ &\qquad + O_{K,k,\varepsilon}(T^{1/2+\varepsilon}).
+\end{aligned}
+\end{equation}
+On $\Re s>1$ the coefficients of $\zeta(s)H_K(s)$ are $B_K(n)$.
+For a prime $p$ and $j\ge1$, $\Lambda_K(p^j)/\log p$ is the sum of
+the residue degrees above $p$ that divide $j$, counted once for each
+prime ideal. This sum is at most $d$, even at ramified primes. Hence
+$0\le B_K(n)\le d\log n$, in particular $B_K(1)=0$.
+
+\paragraph{Choice of height.}
+With signature $(r_1,r_2)$, put $A_K=\sqrt{\Delta_K}/(2^{r_2}\pi^{d/2})$.
+The completed function
+\[
+ \xi_K(s)=s(s-1)A_K^s\Gamma(s/2)^{r_1}\Gamma(s)^{r_2}\zeta_K(s)
+\]
+is entire of order one and satisfies $\xi_K(s)=\xi_K(1-s)$
+\cite[\S2.1]{zaman}. Its Hadamard product gives
+\begin{equation}\label{eq:twist-local}
+ \sum_{\rho}\frac{m_K(\rho)}{1+(t-\Im\rho)^2}
+ \ll_K \log(2+|t|),
+\end{equation}
+where this sum includes all distinct nontrivial zeros. Indeed,
+at $s=2+it$ the real part of $(s-\rho)^{-1}$ is comparable to
+$(1+(t-\Im\rho)^2)^{-1}$. The real parts of the convergence terms
+$m_K(\rho)/\rho$ are absolutely summable, and
+$\xi_K'/\xi_K(2+it)\ll_K\log(2+|t|)$ by Stirling's formula and
+absolute convergence of $H_K$ there.
+
+The interval $[T-1,T+2]$ thus contains $O_K(\log T)$ ordinates,
+counting multiplicity. Removing intervals of radius $c_K/\log T$
+about these ordinates, for sufficiently small $c_K>0$, leaves a
+point $U\in[T,T+1]$. For $-1/4\le \sigma\le2$ we have
+\[
+ H_K(\sigma+iU)\ll_K(\log T)^2.
+\]
+To see this, subtract the logarithmic derivatives of the Hadamard
+product at $\sigma+iU$ and $2+iU$. Zeros within one unit of $U$ in
+ordinate contribute $O_K(\log T)$ each, and the remaining differences
+are bounded in total by \eqref{eq:twist-local} up to a constant factor.
+The gamma terms cost $O_K(\log T)$.
+
+\paragraph{The contour and the diagonal.}
+Take $0<\varepsilon<1/2$, $\delta=\varepsilon/4$, $a=1+\delta$,
+and fix $t_0\in[1,2]$ avoiding the zero ordinates. Integrate
+\[
+ k^s\zeta(s)\frac{\zeta_K'}{\zeta_K}(s)
+\]
+counterclockwise around the rectangle with real parts $1-a,a$ and
+heights $t_0,U$, with normalization $1/(2\pi i)$. The residue sum is
+$M_{K,k}(U)+O_{K,k}(1)$. A common zero contributes zero regardless of
+its multiplicity, and the pole at $1$ lies below the contour.
+The bottom edge costs $O_{K,k,\delta}(1)$. The functional equation
+and convexity \cite[Ch.~5]{ik} give
+$|\zeta(\sigma+it)|\ll_\delta t^{1/2+2\delta}$ for
+$1-a\le\sigma\le a$ and $t\ge2$. Thus the top edge costs
+$O_{K,k,\delta}(T^{1/2+2\delta}(\log T)^2)$.
+
+On the upward right edge the integral equals
+\[
+ -\frac{1}{2\pi}\sum_{n\ge1} B_K(n)(k/n)^a
+    \int_{t_0}^{U} e^{it\log(k/n)}\,dt
+ =-\frac{U}{2\pi}B_K(k)+O_{K,k,\delta}(1).
+\]
+Indeed the term $n=k$ is constant in $t$, and the remaining terms
+are bounded in modulus by a constant times
+$\sum_{n\ne k} B_K(n)(k/n)^a/|\log(k/n)|$, finite for fixed $k$.
+
+\paragraph{The displaced stationary points.}
+On $s=1-a+it$, logarithmic differentiation of the functional equation
+and Stirling's formula give
+\[
+ \frac{\zeta_K'}{\zeta_K}(s)=H_K(1-s)-W(t)+O_{K,\delta}(t^{-1}),
+ \qquad W(t)=d\log(t/(2\pi))+\log\Delta_K.
+\]
+Here the gamma factors at $s$ and $1-s$ give
+$W(t)=2\log A_K+r_1\log(t/2)+2r_2\log t$.
+Write $\zeta(s)=\chi(s)\zeta(1-s)$ with
+$\chi(s)=2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)$.
+Reversing the downward orientation and using $k^s n^{s-1}=k(kn)^{s-1}$,
+we obtain for the left edge
+\[
+ \frac{k}{2\pi}\int_{t_0}^U \chi(1-a+it)
+   \sum_{n\ge1}\bigl(W(t)-B_K(n)\bigr)(kn)^{-a+it}\,dt
+   +O_{K,k,\delta}(U^{a-1/2}),
+\]
+since $|\chi(1-a+it)|\ll_\delta t^{a-1/2}$.
+
+For fixed $a>1$, real coefficients $b(m)\ll_\nu m^\nu$ for every
+$\nu>0$, and $j=0,1$, Gonek's estimate \cite[Lemma~5, (26)]{gonek}
+gives
+\[
+\begin{aligned}
+ &\frac{1}{2\pi}\int_{t_0}^{U}\chi(1-a+it)
+   \left(\sum_{m\ge1}b(m)m^{-a+it}\right)
+   \left(\log\frac{t}{2\pi}\right)^j\,dt\\
+ &\hspace{2em}=\sum_{m\le U/(2\pi)}b(m)(\log m)^j
+       +O_{a,b,j}\bigl(U^{a-1/2}(\log U)^j\bigr).
+\end{aligned}
+\]
+This is the complex conjugate of the cited formula, with a bounded
+change of lower limit. For $j=0$ both weights are identically one.
+Apply it with $b(m)=1$ on multiples of $k$ and zero elsewhere for
+both $j$, then with $b(m)=B_K(m/k)$ on multiples of $k$ and zero
+elsewhere for $j=0$. Both sequences satisfy the growth hypothesis.
+Thus the left edge gives the sum in \eqref{eq:twist-full} at height
+$U$, with error $O_{K,k,\delta}(U^{a-1/2}\log U)$.
+
+Replacing $U$ by $T$ changes the diagonal by $O_{K,k}(1)$ and the
+finite sum by $O_{K,k}(\log T)$. The zeros in $T<\Im\rho\le U$
+cost $O_{K,k,\delta}(T^{1/2+2\delta}\log T)$ by
+\eqref{eq:twist-local} and convexity. This proves
+\eqref{eq:twist-full}, also when $T$ is itself a zero ordinate.
+
+Finally apply \eqref{eq:twist-full} to $(1,H/k)$ and $(k,H)$ in
+place of $(k,T)$. Both sums end at $N=\lfloor H/(2\pi k)\rfloor$,
+so their $B_K(n)$ and $\log\Delta_K$ terms cancel exactly in
+\[
+ k M_{K,1}(H/k)-M_{K,k}(H)
+ =\frac{H}{2\pi}B_K(k)-kdN\log k
+   + O_{K,k,\varepsilon}(H^{1/2+\varepsilon}).
+\]
+Since $kN=H/(2\pi)+O(k)$, this gives \eqref{eq:twist}.
+\end{proof}

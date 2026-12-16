@@ -4,6 +4,10 @@
 
 定理1.2で正の振れに続いて近くに負の振れが生じることを示す際は、追加の零点条件 (1.2) を使います。命題5.1では、剰余次数1の素イデアルを選ぶ格子と全階乗とのずれをガロア群から求めます。[一般数体版PDF](paper/number-fields/manuscript.pdf)・[解析の検算](paper/number-fields/audit/ANALYTIC-REVIEW.md)・[表の再現方法](paper/number-fields/audit/REPRODUCE.md)
 
+## 二つの体の比較
+
+12月16日の続編では、実零点補正後の階乗誤差の差が $o(\sqrt n)$ になることと、二つの数体のデデキントゼータ関数が一致することが同値だと示します。一致しない場合は差が正負にそれぞれ $\sqrt n$ の定数倍を超えて無限回振れます。GRHは仮定しません。[続編の原稿](paper/equivalence/equivalence.pdf)・[証明と検算の範囲](paper/equivalence/)
+
 ## 旧稿の二つの三次体
 
 [Zenodo DOI 10.5281/zenodo.24746133](https://doi.org/10.5281/zenodo.24746133) は12月1日の2体版を指します。一般数体の結果を引用する場合は[12月15日版の固定リンク](https://github.com/sugish/cubic-lattice-oscillations/blob/dc7e3b3ecba8d409d6a85cd836f0718eec6c8f79/paper/number-fields/manuscript.pdf)をお使いください。

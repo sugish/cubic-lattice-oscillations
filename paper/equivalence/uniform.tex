@@ -1,0 +1,114 @@
+\section{Uniformity in the integer twist}\label{sec:uniform}
+
+The comparison of two heights remains useful when the coefficient
+index grows. The key estimate uses the spacing $2\pi k$ between
+successive stationary points, including those near an endpoint.
+
+\begin{proposition}\label{prop:uniform}
+For every $\varepsilon>0$, uniformly for integers $1\le k\le H$ as
+$H\to\infty$,
+\begin{equation}\label{eq:uniform}
+ \frac{2\pi}{H}\bigl(kM_{K,1}(H/k)-M_{K,k}(H)\bigr)
+ = B_K(k)-d\log k
+   +O_{K,\varepsilon}\!\left(H^\varepsilon\sqrt{k/H}\right).
+\end{equation}
+In particular, for each fixed $0<\theta<1$ the error is
+$O_{K,\theta}(H^{-\theta/4})$ throughout $1\le k\le H^{1-\theta}$.
+\end{proposition}
+
+\begin{proof}
+Use the notation of Section~\ref{sec:twist}, taking
+$0<\varepsilon<1/2$, $\delta=\varepsilon/4$ and $a=1+\delta$.
+We first replace the error in \eqref{eq:twist-full} by
+$O_{K,\varepsilon}((\sqrt T+k)T^\varepsilon)$ for $1\le k\le T$.
+
+\paragraph{The sparse sum on the left edge.}
+For $b(n)=1$ or $b(n)=B_K(n)$, every integer $k\ge1$ and every
+$V\ge t_0$, we claim that
+\begin{equation}\label{eq:sparse}
+\begin{aligned}
+ &\frac{k}{2\pi}\int_{t_0}^{V}\chi(1-a+it)
+           \sum_{n\ge1} b(n)(kn)^{-a+it}\,dt\\
+ &\qquad=k\sum_{n\le V/(2\pi k)} b(n)
+       +O_{K,\delta}\bigl((V^{a-1/2}+k)\log^2(2V)\bigr).
+\end{aligned}
+\end{equation}
+We give the details of the dependence on $k$ in the proof of
+\cite[Lemma~5]{gonek}. Put $r_n=2\pi kn$. On a dyadic piece
+$A<t\le B$ with $A$ large and $A<B\le2A$, conjugate the integral
+and apply Stirling's formula. After extracting $k b(n)(kn)^{-a}/(2\pi)$,
+the integral for the $n$th term is
+\[
+ e^{-i\pi/4}\int_A^B
+     (t/(2\pi))^{a-1/2}\exp\!\left(it\log\frac{t}{e r_n}\right)dt
+     +O_\delta(A^{a-1/2}).
+\]
+By \cite[Lemma~2, (24)--(25)]{gonek}, its main term is
+$2\pi(kn)^a$ when $A<r_n\le B$ and zero otherwise, since
+$e^{-i r_n}=1$. The error, including the Stirling error, is
+\[
+ \ll_\delta A^{a-1/2}+
+      \sum_{C\in\{A,B\}}\frac{A^{a+1/2}}{|r_n-C|+\sqrt A}.
+\]
+The same estimate allows either endpoint convention at equality.
+Indeed, within $\sqrt A$ of an endpoint the second derivative of
+the phase is $1/t\asymp1/A$. The second derivative test and partial
+summation bound the integral by $O_\delta(A^a)$, as large as the
+possible main term but covered by the endpoint error.
+For $r_n$ outside $[A/2,4A]$ the first bound absorbs both endpoint
+terms. Its total contribution over all $n$ is $O_{K,\delta}(A^{a-1/2})$,
+since $\sum_{n\ge1} k|b(n)|(kn)^{-a}\ll_{K,\delta} k^{1-a}$
+and $k^{1-a}\le1$.
+
+In the remaining range, $|b(n)|\ll_K\log(2A)$ and for each endpoint
+\[
+ \sum_{A/2\le r_n\le4A}\frac{1}{|r_n-C|+\sqrt A}
+       \ll A^{-1/2}+k^{-1}\log(2A).
+\]
+Indeed, on either side of $C$ the nearest point costs at most
+$A^{-1/2}$ and subsequent distances increase in steps of $2\pi k$.
+After restoring the coefficients, the two endpoint contributions
+are therefore
+$O_{K,\delta}(k\log(2A)+\sqrt A\log^2(2A))$.
+Summing over the dyadic pieces proves \eqref{eq:sparse}. On the
+bounded initial interval the integral is bounded by absolute
+convergence, and only bounded $k$ can contribute a main term there.
+
+Integrating \eqref{eq:sparse} for $b=1$ by parts against $W(t)$
+weights each jump by $W(r_n)=d\log(kn)+\log\Delta_K$. As
+$W'(t)=d/t$ and $t_0<2\pi$, the resulting error is
+$O_{K,\delta}((U^{a-1/2}+k)\log^3(2U))$. Subtract the formula for
+$b=B_K$. The error from the logarithmic derivative on the left
+edge is $O_{K,\delta}(k^{1-a}U^{a-1/2})$.
+
+\paragraph{The other edges and the cutoff.}
+On the right edge, for $k/2<n<2k$ with $n\ne k$, use
+$|\log(k/n)|\gg |k-n|/k$. The off-diagonal contribution in this
+range is $O_K(k\log^2(2k))$. Outside it the bound is
+$O_{K,\delta}(k^a)$ by absolute convergence. The bottom edge and
+the finitely many omitted residues also cost $O_{K,\delta}(k^a)$.
+For $t\in[T,T+1]$ the convexity estimate
+\[
+ |\zeta(\sigma+it)|\ll_\delta
+       T^{(1-\sigma)/2+\delta}\qquad (1-a\le\sigma\le a)
+\]
+follows by applying the convexity principle to
+$(s-1)\zeta(s)/(s+1)$, using the functional equation on the left
+and absolute convergence on the right \cite[Ch.~5]{ik}.
+Multiplying by $k^\sigma$
+and taking the maximum at the two endpoints gives
+$O_\delta((\sqrt T+k)T^{2\delta})$ for $1\le k\le T$.
+The good height and \eqref{eq:twist-local} now bound the top edge
+and the residues crossed between $T$ and $U$ by
+$O_{K,\delta}((\sqrt T+k)T^{2\delta}\log^2(2T))$ in total.
+The diagonal changes by $O_K(\log(2k))$ and the finite sum by
+$O_K(k\log(2T))$, since at most one stationary point is crossed.
+This proves the asserted uniform error in \eqref{eq:twist-full}.
+
+Finally the error in $kM_{K,1}(H/k)$ is
+$O_{K,\varepsilon}(k(H/k)^{1/2+\varepsilon})$, enlarging the
+constant to cover bounded $H/k\ge1$. The floor in the comparison
+costs $O_K(k\log(2k))$ before normalization. Since
+$\sqrt H+k\le2\sqrt{kH}$, division by $H/(2\pi)$ gives
+\eqref{eq:uniform}. Take $\varepsilon=\theta/4$ for the last assertion.
+\end{proof}

@@ -6,6 +6,14 @@ Hiroki Sugishita, *Two-sided oscillations in Stirling's formula for number field
 
 Theorem 1.2 gives ordered pairs of nearby opposite excursions under the additional zero condition (1.2). Proposition 5.1 transfers the bounds to a lattice that selects degree-one prime ideals and determines the leading correction. [Guide to the results](paper/number-fields/)
 
+## Can two fields have nearly identical factorial errors?
+
+The [16 December follow-up draft](paper/equivalence/equivalence.pdf) compares the corrected errors of two number fields. Their difference is $o(\sqrt n)$ exactly when their Dedekind zeta functions agree. Otherwise it exceeds a positive multiple of $\sqrt n$ in each direction infinitely often. The argument is unconditional and allows unequal degrees.
+
+For the two original cubic fields, the prime 3 distinguishes them. Comparing twisted moments at heights $H$ and $H/3$ isolates a difference of $-\log 3$ in the limit. A separate uniform estimate recovers residue-degree counts from sufficiently high, exact zero data. No explicit starting height is given.
+
+[Proof and scope](paper/equivalence/) · [Two-height calculation](paper/equivalence/twist.tex) · [Uniform estimate](paper/equivalence/uniform.tex) · [Finite coefficient checks](paper/equivalence/check_coefficients.py)
+
 ## The original two cubic fields
 
 The [1 December two-field preprint](paper/factorial-oscillations.pdf) has [Zenodo DOI 10.5281/zenodo.24746133](https://doi.org/10.5281/zenodo.24746133). Use the [15 December permalink](https://github.com/sugish/cubic-lattice-oscillations/blob/dc7e3b3ecba8d409d6a85cd836f0718eec6c8f79/paper/number-fields/manuscript.pdf) for the general results.

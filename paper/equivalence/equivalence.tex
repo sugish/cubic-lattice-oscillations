@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Arithmetic equivalence from the error in number field factorials},pdfauthor={Hiroki Sugishita}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\title{Arithmetic equivalence from the error\\in number field factorials}
+\author{Hiroki Sugishita}
+\date{Research draft, 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two number fields are arithmetically equivalent if and only if
+the errors in their factorial norm asymptotics, after removing
+real-zero terms, differ by $o(\sqrt n)$. Otherwise their difference
+is $\Omega_\pm(\sqrt n)$. No zero hypothesis is used. The central
+step is to detect a difference in zero multiplicity where the
+Riemann zeta function does not vanish. We compare two heights in
+an integer-twisted discrete moment. The comparison recovers local
+coefficients even when the fields have the same degree. For each
+fixed field and $0<\theta<1$, its nonreal Dedekind zeta zeros
+outside the Riemann zero set, counted with multiplicity up to
+sufficiently large height $H$, recover both the degree and the
+local coefficients at prime powers up to $H^{1-\theta}$.
+\end{abstract}
+
+\section{When can two remainders stay close?}
+Let $K$ be any number field of degree $d=d_K$ and absolute
+discriminant $\Delta_K$. Write $\mathrm N$ for the absolute ideal norm.
+The logarithm of the norm of the factorial ideal of the full ring
+of integers is
+\[
+ F_K(n)=\sum_{\mathfrak p}\sum_{j\ge1}
+  \left\lfloor\frac{n}{(\mathrm N\mathfrak p)^j}\right\rfloor
+          \log\mathrm N\mathfrak p
+ \qquad(n=0,1,2,\ldots),
+\]
+where $\mathfrak p$ runs over prime ideals. For $K=\mathbb Q$ this
+is $\log(n!)$. Let $\gamma_K$ be the constant term of $\zeta'_K/\zeta_K$
+at $1$, let $\gamma$ be Euler's constant, and write $m_K(z)$ for
+the multiplicity of a nontrivial zero of $\zeta_K$ (zero elsewhere).
+Use $\zeta$ for the Riemann zeta function. For $x\ge1$ set
+\begin{align*}
+ P_K(x)&=x\log x+(\gamma-\gamma_K-1)x,\\
+ R_K(x)&=-\sum_{0<\beta<1}m_K(\beta)\frac{\zeta(\beta)}{\beta}x^\beta,\\
+ E_K(x)&=F_K(\lfloor x\rfloor)-P_K(x)-R_K(x).
+\end{align*}
+The finite sum is over distinct real zeros, including a central zero if
+present. Removing all these terms keeps the Mellin transform regular
+on the positive real axis. For the factorial asymptotics see
+\cite{lamoureux,dn,factorials}.
+
+\begin{theorem}\label{thm:comparison}
+Let $K,L$ be number fields and $D(x)=E_K(x)-E_L(x)$.
+Then
+\[
+ \zeta_K=\zeta_L \quad\Longleftrightarrow\quad
+ D(n)=o(\sqrt n)\quad(n\to\infty,\ n\in\mathbb N).
+\]
+In the first case $D(x)=0$ identically. Otherwise there are
+$c>0$ and infinitely many positive integers of each kind
+\[
+ D(n)>c\sqrt n,\qquad D(n)<-c\sqrt n .
+\]
+No bound on the distance between opposite signs is asserted.
+\end{theorem}
+
+The condition on the left is arithmetic equivalence. By Perlis's
+criterion it amounts to agreement of the residue-degree multisets
+at almost all primes \cite[Theorem~1.3]{mantilla}. For number fields
+of degree at most six it implies isomorphism
+\cite[\S1.1.1]{mantilla}. Thus the theorem detects isomorphism in
+particular for cubic fields. In general it detects only arithmetic
+equivalence.
+
+\paragraph{What is lost in passing to an error term?}
+Define $B_K(n)=F_K(n)-F_K(n-1)$ for $n\ge1$ and
+$H_K(s)=-\zeta'_K(s)/\zeta_K(s)=\sum_{n\ge1}\Lambda_K(n)n^{-s}$
+on $\Re s>1$. Directly from the floors,
+\begin{equation}\label{eq:series}
+ B_K(n)=\sum_{m\mid n}\Lambda_K(m),\qquad
+ \sum_{n\ge1}\frac{B_K(n)}{n^s}=\zeta(s)H_K(s).
+\end{equation}
+This identity also appears in \cite[\S6.4.3, (15)]{diaz}.
+Exact equality of the factorial norms for all $n$ therefore determines
+the zeta function, by logarithmic differentiation and normalization
+at $+\infty$. A comparison with an error of size $o(\sqrt n)$
+does not allow that coefficient-by-coefficient argument.
+
+For a single field the oscillation in \cite[Theorem~1.1]{factorials}
+has lower bounds on the scale $\sqrt n\log\log\log n$ for $d>1$.
+The leading term of the mixed moment used there depends only on
+the degree. It cancels when two fields of equal degree are compared.
+We obtain a different criterion on the square-root scale by retaining
+a local coefficient. Srinivas \cite{srinivas} studies differences of
+zero multiplicities in the Selberg class. In our problem a multiplicity
+difference at a zero of $\zeta$ disappears from \eqref{eq:series}.
+Mixed values at zeros have been studied by Li \cite{li} and, for integer
+twists of Dirichlet $L$-functions in short intervals, by Banks and
+Loftus \cite{bl}. Here we vary the field on the zero side, hold
+the evaluating function $\zeta$ fixed and subtract two sums with
+matching cutoffs.
+
+For integers $k\ge1$ and real $H>0$, put
+\[
+ M_{K,k}(H)=\sum_{0<\Im\rho\le H}m_K(\rho)\zeta(\rho)k^\rho,
+ \qquad k^\rho=\exp(\rho\log k),
+\]
+summing over distinct nontrivial zeros. The term at a common zero
+with $\zeta$ vanishes. The proof of Theorem~\ref{thm:comparison}
+uses only the fixed-$k$ formula in Section~\ref{sec:twist}.
+Section~\ref{sec:uniform} treats growing $k$ separately.
+
+\input{twist}
+
+\section{Multiplicity differences and the factorial error}\label{sec:proof}
+Put $C_K(k)=B_K(k)-d_K\log k$. The subtraction of the degree
+term in Proposition~\ref{prop:twist} does not lose the degree itself.
+
+\begin{lemma}\label{lem:detect}
+If $\zeta_K\ne\zeta_L$, there exists an integer $k\ge2$ with
+$C_K(k)\ne C_L(k)$. For any such $k$, as $H\to\infty$,
+\begin{equation}\label{eq:mass}
+ \sum_{H/(2k)<\Im\rho\le H}
+   |m_K(\rho)-m_L(\rho)|\,|\zeta(\rho)|\gg_{K,L,k}H ,
+\end{equation}
+where the sum is over the union of the two sets of distinct zeros.
+\end{lemma}
+\begin{proof}
+If all $C$ coefficients agree, then \eqref{eq:series} and
+$B_{\mathbb Q}(n)=\log n$ give, for $\Re s>1$,
+\[
+ H_K(s)-H_L(s)=(d_K-d_L)H_{\mathbb Q}(s).
+\]
+At $1$ the left side has residue zero and $H_{\mathbb Q}$ has
+residue one. Thus $d_K=d_L$. The two logarithmic derivatives
+agree and both zeta functions tend to one on the positive real
+axis at infinity, giving equality. Also $C_K(1)=C_L(1)=0$.
+
+For a separating $k$, write $A_j(V)=M_{K,j}(V)-M_{L,j}(V)$.
+Subtract Proposition~\ref{prop:twist} for the two fields, multiply
+by $H/(2\pi)$ and then subtract the same expression at $H/2$.
+This gives
+\[
+ k\bigl(A_1(H/k)-A_1(H/(2k))\bigr)
+ -\bigl(A_k(H)-A_k(H/2)\bigr)
+ =\frac H{4\pi}\bigl(C_K(k)-C_L(k)\bigr)+o(H).
+\]
+The absolute value of the left side is at most $2k$ times the sum
+in \eqref{eq:mass}, since $|k^\rho|\le k$. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:comparison}]
+For arithmetically equivalent fields, \eqref{eq:series} gives equal
+increments, and all terms in the definition of $E$ agree. Otherwise
+Lemma~\ref{lem:detect} supplies a nonreal zero $\rho=\sigma+i\tau$
+with $m_K(\rho)\ne m_L(\rho)$ and $\zeta(\rho)\ne0$.
+Reflection in the critical line preserves both conditions, so take
+$\sigma\ge1/2$. We prove, for each $\nu\in\{1,-1\}$,
+\begin{equation}\label{eq:residue}
+ \limsup_{n\to\infty}\frac{\nu D(n)}{n^\sigma}
+ \ \ge\ |r_\rho|,\qquad
+ r_z=-\frac{(m_K(z)-m_L(z))\zeta(z)}{z}.
+\end{equation}
+
+Summing the increments and integrating on $\Re s>1$ gives
+\begin{equation}\label{eq:mellin}
+ \mathcal D(s)=\int_1^\infty D(x)x^{-s-1}\,dx
+ =\frac{\zeta(s)(H_K-H_L)(s)}s
+   -\frac{\gamma_L-\gamma_K}{s-1}
+   -\sum_\beta\frac{r_\beta}{s-\beta}.
+\end{equation}
+The last sum runs over the union of the two sets of distinct real
+zeros in $(0,1)$. The first term on the right has residue
+$\gamma_L-\gamma_K$ at $1$ and residue $r_\beta$ at each real
+zero, with zero residue denoting a removable singularity. Hence
+$\mathcal D$ is holomorphic at every positive real point and has
+a simple pole of residue $r_\rho\ne0$ at $\rho$.
+
+Suppose \eqref{eq:residue} fails. Choose $0<C_0<C<|r_\rho|$
+with $\nu D(n)\le C_0 n^\sigma$ for all large integers $n$.
+The $x\log x$ terms cancel and the derivatives of the real-zero
+terms are bounded on $[1,\infty)$. Thus $D(x)-D(\lfloor x\rfloor)
+=O_{K,L}(1)$. For some $N$ we have $Cx^\sigma-\nu D(x)\ge0$
+for all $x\ge N$. The Mellin integral of this nonnegative function
+from $N$ to infinity is, initially for $\Re s>1$,
+\[
+ J(s)=\frac{CN^{\sigma-s}}{s-\sigma}-\nu\mathcal D(s)
+             +\nu\int_1^N D(x)x^{-s-1}\,dx .
+\]
+It converges for every $\Re s>\sigma$. Indeed, a real abscissa
+of convergence $a>\sigma$ would be a regular point of this
+continuation. For sufficiently small $\eta>0$ the Taylor series
+at $a+\eta$ would then converge at $a-\eta$. Expanding $x^{2\eta}$
+in the integral at $a+\eta$ and using monotone convergence gives
+convergence at $a-\eta$, a contradiction. This is Landau's argument.
+
+For real $u>\sigma$ we now have $|J(u+i\tau)|\le J(u)$.
+Multiplying by $u-\sigma$ and letting $u$ decrease to $\sigma$
+yields $|r_\rho|\le C$, a contradiction. This proves
+\eqref{eq:residue}. Any $0<c<|r_\rho|$ works for both signs.
+\end{proof}
+
+\paragraph{Two cubic fields.}
+For the fields defined by $X^3-X-1$ and $X^3+X+1$ in this order,
+the polynomial discriminants $-23,-31$ are squarefree.
+Modulo $3$ the first has no root and the second has one simple root.
+Thus $C_K(3)-C_L(3)=B_K(3)-B_L(3)=-\log3$.
+For sufficiently large $H$ the heights $H$ and $H/3$ detect this
+difference through Proposition~\ref{prop:twist}. Neither field needs
+a real-zero correction \cite[Corollary~5.2]{factorials}. The example separates
+two fields with identical degree, signature and leading moment
+coefficient.
+
+\input{uniform}
+
+\begin{corollary}\label{cor:rounding}
+Fix $K$ and $0<\theta<1$. Given the nontrivial zeros of
+$\zeta_K$ with $0<\Im\rho\le H$ at which $\zeta(\rho)\ne0$, with
+multiplicities, one can recover $d_K$ and the number $g_f(p)$ of prime ideals
+of residue degree $f$ above $p$ whenever $p^f\le H^{1-\theta}$,
+for all sufficiently large $H$ depending on $K,\theta$.
+\end{corollary}
+\begin{proof}
+Write $X=H^{1-\theta}$. For $k=p^j\le X$ divide the real part
+of the left side of \eqref{eq:uniform} by $\log p$. The result
+is within $O_{K,\theta}(H^{-\theta/4}/\log2)$ of the integer
+$c_j(p)=C_K(p^j)/\log p$. Round each separately and put $c_0(p)=0$.
+Their consecutive differences give
+\[
+ b_K(p^j)=(c_j(p)-c_{j-1}(p))\log p
+          =\Lambda_K(p^j)-d_K\Lambda_{\mathbb Q}(p^j).
+\]
+Set $b_K(n)=0$ off prime powers. For $u=(\log X)^{-1/2}$,
+\[
+ u\sum_{n\le X}\frac{b_K(n)}{n^{1+u}}
+ = u(H_K(1+u)-d_KH_{\mathbb Q}(1+u))+o_K(1)
+ = 1-d_K+o_K(1).
+\]
+Indeed $|b_K(n)|\le d_K\log n$ gives a tail
+$O_K(X^{-u}(\log X+1/u))$ by integration. The last equality
+uses the residues at one. Rounding therefore determines the degree.
+Now
+\[
+ c_j(p)-c_{j-1}(p)+d_K
+ =\frac{\Lambda_K(p^j)}{\log p}=\sum_{f\mid j} f\,g_f(p).
+\]
+Möbius inversion recovers the stated counts, also for ramified primes.
+\end{proof}
+For example, if $p^{d_K}\le H^{1-\theta}$ this gives the full local
+Euler factor. The counts do not specify ramification indices in
+general. This is an asymptotic reconstruction from exact zero data.
+No explicit starting height or certified tolerance for numerical zero
+locations is asserted.
+
+\paragraph{Reproducibility and scope.}
+The accompanying coefficient checks test the local calculations and
+the finite sums at the two heights. The contour estimates and the
+oscillation argument are proofs on paper.
+\paragraph{Preparation.}
+OpenAI Codex assisted with the arguments, literature checks, calculations,
+code and writing. This research draft has not been externally refereed.
+
+\begin{thebibliography}{99}
+\bibitem{bl} W. Banks and K. Loftus, Unshared zeros of Dirichlet
+$L$-functions, preprint, 2026. \href{https://arxiv.org/abs/2607.22930}{arXiv:2607.22930}.
+\bibitem{diaz} B. Diaz, Bhargava Gamma functions for
+determinant-admissible sets, preprint, 2026.
+\href{https://arxiv.org/abs/2607.26321}{arXiv:2607.26321}.
+\bibitem{dn} B. Diaz and P. Normanyo, Dirichlet series and Stirling-type
+asymptotics for generalized Legendre factorials, preprint, 2026.
+\href{https://arxiv.org/abs/2603.13720}{arXiv:2603.13720}.
+\bibitem{gonek} S. M. Gonek,
+\href{https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/5-mvzdrvs.pdf}{Mean values of the Riemann zeta-function and its derivatives},
+\emph{Invent. Math.} \textbf{75} (1984), 123--141.
+\bibitem{ik} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications 53, American Mathematical Society, 2004.
+\bibitem{lamoureux} M. Lamoureux,
+\href{https://digitalcommons.lib.uconn.edu/dissertations/412/}{\emph{Stirling's Formula in Number Fields}},
+Ph.D. thesis, University of Connecticut, 2014.
+\bibitem{li} J. Li, Large values of Dirichlet $L$-functions at zeros
+of a class of $L$-functions, \emph{Canad. J. Math.} \textbf{73}
+(2021), 1459--1505.
+\bibitem{mantilla} G. Mantilla-Soler,
+\href{https://nyjm.albany.edu/j/2019/25-25p.pdf}{On a question of Perlis and Stuart regarding arithmetic equivalence},
+\emph{New York J. Math.} \textbf{25} (2019), 558--573.
+\bibitem{srinivas} K. Srinivas,
+\href{https://doi.org/10.4064/aa103-3-1}{Distinct zeros of functions in the Selberg class},
+\emph{Acta Arith.} \textbf{103} (2002), 201--207.
+\bibitem{factorials} H. Sugishita,
+\href{https://github.com/sugish/cubic-lattice-oscillations/blob/216be3ec12b23fe54729fb5183109769c0ae2320/paper/number-fields/manuscript.pdf}{Two-sided oscillations in Stirling's formula for number field factorials},
+research preprint, 2026.
+\bibitem{zaman} A. Zaman, Bounding the least prime ideal in the
+Chebotarev density theorem, \emph{Funct. Approx. Comment. Math.}
+\textbf{57} (2017), 115--142.
+\href{https://arxiv.org/abs/1508.00287}{arXiv:1508.00287}.
+\end{thebibliography}
+\end{document}
