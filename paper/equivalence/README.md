@@ -2,6 +2,8 @@
 
 **Hiroki Sugishita · Research draft · 16 December 2026**
 
+**Related result (28 December).** [One short window of zeros](local-window-v01.md) recovers the field degree and local factors from the remaining zeros after deleting every point shared with the Riemann zeta function. [Finite checks](check_local_window_v01.py) · [Lean scope](local-window-v01.md#7-finite-checks-and-scope).
+
 [Paper (8 pages)](equivalence.pdf) · [Main source](equivalence.tex) · [Twisted moment](twist.tex) · [Uniformity](uniform.tex) · [Coefficient check](check_coefficients.py)
 
 Can two fields have the same factorial asymptotics down to an error smaller than a square root? Define $E_K(n)$ by subtracting the Stirling terms and all real-zero contributions from the logarithm of the norm of the full factorial ideal of $K$. The exact normalization is on page 1.
